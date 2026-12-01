@@ -224,15 +224,32 @@ import { hashTarget, scrollToElement } from "@/components/site/scrollToElement";
  * 1916×1082 HEVC) as input 0, `*2.3/10.04` as its speed factor (first half
  * slowed slightly from 1.8s to 2.3s, on request) and xfade offset=2.05;
  * 3.65s total. Poster
- * hero-v3-poster.webp, frames frames-v13 (219 frames). v2 values, to go
- * back one step: hero-v2.mp4 / hero-v2-poster.webp / frames-v12 with
- * FRAME_COUNT 189 — all still on disk. */
-const VIDEO_SRC = "/video/hero-v3.mp4";
-const POSTER_SRC = "/video/hero-v3-poster.webp";
+ * hero-v3-poster.webp, frames frames-v13 (219 frames). v3's files were
+ * DELETED 2026-12-01 when v4 was approved (on request — "Approve, delete
+ * v3"); they're recoverable from git history. v2 values: hero-v2.mp4 /
+ * hero-v2-poster.webp / frames-v12 with FRAME_COUNT 189 — still on disk.
+ *
+ * V4, APPROVED 2026-12-01, kept for client review (on request — "one stretch video …
+ * find the exact cut and compare with the old one"): the source is a single
+ * 15.08s take, "magnific_treat-both-images-as-views_79hW907JAL.mp4" (Premiere
+ * export, 24fps, 1916×1082 H.264). Its first 10.04s match v3's first-half
+ * source frame for frame (graded re-encode), so THE CUT IS AT 10.04s; after
+ * it comes a new sunset ending (push into the block, zoom, logo in clouds)
+ * that replaces the old second half — no crossfade needed. Retimed to v3's
+ * exact length and beats: 219 frames @60fps (3.65s); first half at v3's
+ * 10.04→2.3s speed; logo settled at 3.0s (v3 frame 180, source 14.0s); slow
+ * finish to the last frame. Smooth cubic speed curve between those beats.
+ * Built with macOS AVFoundation (ffmpeg isn't installed) at 1920×1080 H.264
+ * ~10 Mbps, network-optimized; frames-v14 is every frame at 1024px WebP q55
+ * (via sharp); poster is frame 0. v3 (hero-v3.mp4 / hero-v3-poster.webp /
+ * frames-v13, FRAME_COUNT 219) was deleted on approval — restore from git
+ * history to go back. */
+const VIDEO_SRC = "/video/hero-v4.mp4";
+const POSTER_SRC = "/video/hero-v4-poster.webp";
 
 /** Fallback frame sequence — see AUTOPLAY BLOCKED above. Every frame of
- *  hero-v3.mp4 (60fps), so it has the same timing, speed changes included. */
-const FRAME_DIR = "/video/frames-v13";
+ *  hero-v4.mp4 (60fps), so it has the same timing, speed changes included. */
+const FRAME_DIR = "/video/frames-v14";
 const FRAME_COUNT = 219;
 const FRAME_FPS = 60;
 const FRAME_DURATION = 1000 / FRAME_FPS;
