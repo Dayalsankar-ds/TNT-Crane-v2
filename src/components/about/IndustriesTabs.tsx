@@ -121,10 +121,6 @@ export default function IndustriesTabs() {
           />
         ))}
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 to-transparent" />
-        <p className="absolute bottom-6 left-6 font-display text-4xl text-white uppercase sm:text-5xl">
-          <span className="text-tnt-amber">{String(active + 1).padStart(2, "0")}</span>
-          <span className="text-white/40"> / {String(SECTORS.length).padStart(2, "0")}</span>
-        </p>
       </div>
 
       {/* Tabs + panel */}

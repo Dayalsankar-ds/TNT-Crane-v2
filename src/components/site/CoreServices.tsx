@@ -266,9 +266,6 @@ export default function CoreServices() {
                   </div>
 
                   <div className="flex items-start gap-5 lg:gap-[clamp(1rem,2.5vw,2.75rem)]">
-                    <span className="font-display text-5xl leading-none text-[#7c8794] lg:text-[clamp(2rem,5.6vh,3.25rem)]">
-                      {r.index}
-                    </span>
                     <div className="min-w-0 flex-1 pt-1">
                       <span aria-hidden="true" className="block h-0.5 w-5 bg-tnt-amber" />
                       <h3 className="mt-2 font-display text-2xl leading-tight text-black uppercase transition-colors group-hover:text-tnt-amber group-focus-visible:text-tnt-amber lg:text-[clamp(1.1rem,2.7vh,1.5rem)]">

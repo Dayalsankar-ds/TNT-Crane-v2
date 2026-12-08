@@ -160,9 +160,6 @@ function Card({
               className="flex items-center gap-4 sm:gap-6"
               style={{ height: `${STEP}px` }}
             >
-              <span className="font-display text-2xl leading-none tracking-wide text-tnt-amber sm:text-3xl">
-                {e.index}
-              </span>
               <span className="font-display text-2xl leading-none tracking-wide text-black uppercase sm:text-3xl">
                 {e.title}
               </span>

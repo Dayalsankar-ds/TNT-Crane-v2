@@ -28,7 +28,6 @@ export type BlockPhoto = {
 };
 
 export default function NumberedBlock({
-  index,
   title,
   body,
   figure,
@@ -39,7 +38,7 @@ export default function NumberedBlock({
   readout,
   flip = false,
 }: {
-  index: string;
+  index?: string; // no longer displayed (2026-12-08: numbering removed site-wide)
   title: string;
   body: string;
   figure?: string; // standalone navy stat, e.g. "80–750 Tons"
@@ -83,9 +82,6 @@ export default function NumberedBlock({
           {/* Content half */}
           <div className={flip ? "lg:order-1" : "lg:order-2"}>
             <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
-              <span className="font-display text-6xl leading-none tracking-wide text-tnt-amber sm:text-7xl">
-                {index}
-              </span>
               {figure && (
                 <span className="flex flex-col">
                   <span className="font-display text-2xl leading-none tracking-wide text-tnt-navy sm:text-3xl">

@@ -209,17 +209,14 @@ export default function ServicesPage() {
 
             {/* Key messages */}
             <ul className="grid gap-5 sm:grid-cols-2 lg:gap-6">
-              {KEY_MESSAGES.map((m, i) => (
+              {KEY_MESSAGES.map((m) => (
                 <li
                   key={m.title}
                   className="group flex flex-col rounded-2xl border border-black/[0.06] bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-tnt-amber hover:shadow-[0_18px_40px_-20px_rgba(0,0,0,0.35)] sm:p-7"
                 >
-                  <div className="flex items-start justify-between">
+                  <div className="flex items-start">
                     <span className="grid h-14 w-14 place-items-center rounded-xl bg-tnt-amber/15 text-black transition-colors group-hover:bg-tnt-amber">
                       <Icon name={m.icon} className="h-7 w-7" strokeWidth={1.6} />
-                    </span>
-                    <span aria-hidden="true" className="font-display text-4xl leading-none text-black/10 transition-colors group-hover:text-tnt-amber">
-                      {String(i + 1).padStart(2, "0")}
                     </span>
                   </div>
                   <h3 className="mt-8 font-display text-2xl leading-tight text-black uppercase">{m.title}</h3>
@@ -280,9 +277,6 @@ export default function ServicesPage() {
                           </span>
                         </div>
                       )}
-                      <span className="absolute top-4 left-4 rounded-md bg-black/80 px-2.5 py-1 font-body text-xs tabular-nums text-tnt-amber">
-                        {s.index}
-                      </span>
                     </div>
 
                     <div className="flex flex-1 flex-col p-6 sm:p-8">
@@ -436,13 +430,9 @@ export default function ServicesPage() {
             </p>
           </div>
           <ol className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-            {STEPS.map((step, i) => (
+            {STEPS.map((step) => (
               <li key={step.title} className="border-t border-black/10 pt-6">
-                <span className="font-display text-5xl leading-none text-[#7c8794]">
-                  <span className="sr-only">Step </span>
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span aria-hidden="true" className="mt-4 block h-0.5 w-5 bg-tnt-amber" />
+                <span aria-hidden="true" className="block h-0.5 w-5 bg-tnt-amber" />
                 <h3 className="mt-3 font-display text-2xl text-black uppercase">{step.title}</h3>
                 <p className="mt-2 font-body text-base leading-relaxed text-black/65">{step.body}</p>
               </li>

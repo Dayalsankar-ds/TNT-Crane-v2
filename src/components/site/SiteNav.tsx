@@ -712,11 +712,6 @@ export default function SiteNav() {
                                 onClick={() => setMobileOpen(false)}
                                 className="flex items-center gap-3 rounded-md px-3 py-2.5 font-body text-[15px] text-black/75 hover:bg-black/5 hover:text-tnt-amber"
                               >
-                                {item.index && (
-                                  <span className="font-body text-[11px] text-black/30 tabular-nums">
-                                    {item.index}
-                                  </span>
-                                )}
                                 <span className="flex-1">{item.label}</span>
                                 {item.meta && (
                                   <span className="font-body text-[11px] text-black/40 tabular-nums">
@@ -873,11 +868,6 @@ function PanelColumn({ col }: { col: NavColumn }) {
               href={item.href}
               className="group flex items-center gap-3 rounded-md px-3 py-3 transition-colors hover:bg-black/5"
             >
-              {item.index && (
-                <span className="font-body text-[12px] text-black/30 tabular-nums transition-colors group-hover:text-tnt-amber">
-                  {item.index}
-                </span>
-              )}
               {item.icon && (
                 <Icon
                   name={item.icon}

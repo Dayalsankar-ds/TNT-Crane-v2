@@ -153,9 +153,6 @@ export default function CapabilityExplorer() {
                 selected ? "text-black" : "text-black/50 hover:text-black"
               }`}
             >
-              <span className="w-8 font-body text-xs font-bold tracking-[0.14em] text-black/35">
-                {String(i + 1).padStart(2, "0")}
-              </span>
               <span
                 className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition-colors ${
                   selected ? "bg-black text-tnt-amber" : "bg-tnt-gray text-black/60 group-hover:text-black"

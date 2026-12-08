@@ -64,8 +64,6 @@ function lightFade(direction: string) {
   return `linear-gradient(${direction}, ${stops.map(([a, p]) => `rgba(255,255,255,${a}) ${p}%`).join(", ")})`;
 }
 
-const pad = (i: number) => String(i + 1).padStart(2, "0");
-
 /** Photos this page already shows, so an article card never repeats one. */
 const PAGE_PHOTOS = new Set([
   "/photos/news/figma-news-02-safety-award.jpg",
@@ -183,12 +181,9 @@ export default function SafetyPage() {
           <ol className="divide-y divide-black/10 border-y border-black/10">
             {IIF_COMMITMENTS.map((text, i) => (
               <li key={i}>
-                <Reveal delay={i * 60} className="group grid grid-cols-[4.5rem_1fr] items-start gap-4 py-7 sm:grid-cols-[6rem_1fr] sm:gap-6">
-                  <span className="font-display text-5xl leading-none text-[#7c8794] transition-colors group-hover:text-tnt-amber sm:text-6xl">
-                    <span className="sr-only">Commitment </span>
-                    {pad(i)}
-                  </span>
-                  <p className="pt-1 font-body text-lg leading-relaxed text-black/75 sm:text-xl">{text}</p>
+                <Reveal delay={i * 60} className="group flex items-start gap-5 py-7">
+                  <span aria-hidden="true" className="mt-3.5 block h-0.5 w-5 shrink-0 bg-tnt-amber transition-[width] group-hover:w-8" />
+                  <p className="font-body text-lg leading-relaxed text-black/75 sm:text-xl">{text}</p>
                 </Reveal>
               </li>
             ))}
@@ -366,12 +361,8 @@ export default function SafetyPage() {
           <ol className="border-t border-black/10">
             {LIFT_STEPS.map((step, i) => (
               <li key={step.title} className="border-b border-black/10">
-                <Reveal delay={i * 60} className="group grid grid-cols-[4.5rem_1fr] items-start gap-4 py-7 sm:grid-cols-[6rem_1fr] sm:gap-6">
-                  <span className="font-display text-5xl leading-none text-[#7c8794] sm:text-6xl">
-                    <span className="sr-only">Step </span>
-                    {pad(i)}
-                  </span>
-                  <div className="pt-1">
+                <Reveal delay={i * 60} className="group py-7">
+                  <div>
                     <span aria-hidden="true" className="block h-0.5 w-5 bg-tnt-amber" />
                     <h3 className="mt-2 font-display text-2xl text-black uppercase transition-colors group-hover:text-tnt-amber sm:text-3xl">
                       {step.title}

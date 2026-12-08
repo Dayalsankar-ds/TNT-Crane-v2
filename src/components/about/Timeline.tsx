@@ -224,9 +224,6 @@ export default function Timeline() {
         >
           <div className="flex items-baseline justify-between">
             <p className="font-body text-xs font-bold tracking-[0.18em] text-black/50 uppercase">The route so far</p>
-            <p aria-hidden="true" className="font-body text-xs font-bold tracking-[0.18em] text-black/50 tabular-nums">
-              {String(active + 1).padStart(2, "0")} / {String(LAST + 1).padStart(2, "0")}
-            </p>
           </div>
 
           <div

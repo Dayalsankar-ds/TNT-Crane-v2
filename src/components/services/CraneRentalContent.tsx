@@ -62,7 +62,7 @@ export default function CraneRentalContent() {
       <section className="bg-white">
         <div className="grid gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-16 lg:px-[4.45vw]">
           <div>
-            <Kicker>Core Service {SERVICE.index}</Kicker>
+            <Kicker>Core Service</Kicker>
             <h1 className="mt-4 font-display text-6xl leading-[1.02] text-black uppercase sm:text-7xl">
               {SERVICE.label}
             </h1>
