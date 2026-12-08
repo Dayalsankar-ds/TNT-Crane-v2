@@ -34,6 +34,7 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { slugify } from "./navigation";
+import SocialLogo, { type SocialBrand } from "./SocialLogo";
 
 type FooterLink = { label: string; href: string | null; external?: boolean };
 
@@ -71,11 +72,12 @@ const COLUMNS: { heading: string; links: FooterLink[] }[] = [
   },
 ];
 
-const SOCIAL: { short: string; name: string; href: string | null }[] = [
-  { short: "in", name: "LinkedIn", href: "https://www.linkedin.com/company/tnt-crane-and-rigging-inc-" },
-  { short: "YT", name: "YouTube", href: null },
-  { short: "IG", name: "Instagram", href: "https://www.instagram.com/the_official_tntcrane/" },
-  { short: "FB", name: "Facebook", href: "https://www.facebook.com/TNTCraneandRiggingInc/" },
+/** Real brand marks (SocialLogo); `hover` is each brand's own colour. */
+const SOCIAL: { brand: SocialBrand; name: string; href: string | null; hover: string }[] = [
+  { brand: "linkedin", name: "LinkedIn", href: "https://www.linkedin.com/company/tnt-crane-and-rigging-inc-", hover: "hover:border-[#0A66C2] hover:bg-[#0A66C2]" },
+  { brand: "youtube", name: "YouTube", href: null, hover: "" },
+  { brand: "instagram", name: "Instagram", href: "https://www.instagram.com/the_official_tntcrane/", hover: "hover:border-transparent hover:bg-[radial-gradient(circle_at_30%_107%,#fdf497_0%,#fdf497_5%,#fd5949_45%,#d6249f_60%,#285AEB_90%)]" },
+  { brand: "facebook", name: "Facebook", href: "https://www.facebook.com/TNTCraneandRiggingInc/", hover: "hover:border-[#0866FF] hover:bg-[#0866FF]" },
 ];
 
 const FAMILY = [
@@ -195,23 +197,24 @@ export default function SiteFooter() {
           </p>
           <ul className="mt-6 flex gap-2.5">
             {SOCIAL.map((s) => (
-              <li key={s.short}>
+              <li key={s.brand}>
                 {s.href ? (
                   <a
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${s.name} (opens in a new tab)`}
-                    className="flex h-[38px] w-[38px] items-center justify-center rounded-full border border-white/30 font-body text-xs font-semibold text-white transition-colors hover:border-tnt-amber hover:text-tnt-amber"
+                    className={`flex h-[38px] w-[38px] items-center justify-center rounded-full border border-white/30 text-white transition-colors focus-visible:ring-2 focus-visible:ring-tnt-amber focus-visible:outline-none ${s.hover}`}
                   >
-                    {s.short}
+                    <SocialLogo brand={s.brand} className="h-[17px] w-[17px]" />
                   </a>
                 ) : (
                   <span
                     title={`${s.name} — no channel linked yet`}
-                    className="flex h-[38px] w-[38px] items-center justify-center rounded-full border border-white/15 font-body text-xs font-semibold text-white/35"
+                    className="flex h-[38px] w-[38px] items-center justify-center rounded-full border border-white/15 text-white/35"
                   >
-                    {s.short}
+                    <span className="sr-only">{s.name} (no channel linked yet)</span>
+                    <SocialLogo brand={s.brand} className="h-[17px] w-[17px]" />
                   </span>
                 )}
               </li>
