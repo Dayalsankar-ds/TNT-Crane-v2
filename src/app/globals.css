@@ -249,6 +249,12 @@ body {
  * Markers are real <button>s inside maplibre Markers, so they style with plain
  * CSS and stay tabbable. Kept here rather than in Tailwind classes because the
  * elements are created imperatively by the map component.                    */
+.tnt-map .maplibregl-map,
+.tnt-map .maplibregl-ctrl-attrib {
+  /* MapLibre's stylesheet sets Helvetica Neue on the map chrome (the
+     attribution line); body text is Poppins site-wide (font audit 2026-12-16). */
+  font-family: var(--font-body);
+}
 .tnt-map .maplibregl-canvas:focus {
   outline: none;
 }

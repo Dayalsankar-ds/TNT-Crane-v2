@@ -91,9 +91,9 @@ function LeadCluster({ lead: story, related, priority = false }: { lead: Story; 
       </a>
       <a href={story.url} {...newTab} className="group block md:col-start-1 md:row-start-2">
         <SourceTag id={story.source} />
-        <h3 className="mt-2 font-body text-2xl leading-snug font-semibold normal-case tracking-normal text-black transition-colors group-hover:text-tnt-amber sm:text-3xl">
+        <h4 className="mt-2 font-body text-2xl leading-snug font-semibold normal-case tracking-normal text-black transition-colors group-hover:text-tnt-amber sm:text-3xl">
           {story.title}
-        </h3>
+        </h4>
         <p className="mt-2 line-clamp-2 font-body text-lg leading-relaxed text-black/60">{story.summary}</p>
         <Meta story={story} />
         {NEW_TAB_NOTE}

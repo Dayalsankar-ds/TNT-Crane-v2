@@ -266,7 +266,7 @@ export default function Timeline() {
                   >
                     <span className={`h-2.5 w-2.5 rounded-full ${selected ? "bg-black" : reached ? "bg-black/40" : "bg-black/15"}`} />
                   </span>
-                  <span className={`font-display text-2xl tracking-wide motion-safe:transition-colors ${selected ? "text-black" : "text-black/50 group-hover:text-black/75"}`}>
+                  <span className={`font-display text-2xl tracking-wide uppercase motion-safe:transition-colors ${selected ? "text-black" : "text-black/50 group-hover:text-black/75"}`}>
                     {ms.year}
                   </span>
                   <span className={`font-body text-xs font-semibold tracking-[0.14em] uppercase ${selected ? "text-black/75" : "text-black/60"}`}>
@@ -296,7 +296,7 @@ export default function Timeline() {
                 <p
                   key={ms.id}
                   aria-hidden={i !== active}
-                  className={`[grid-area:1/1] font-display text-[clamp(5rem,11vw,10rem)] leading-[0.85] text-black motion-safe:transition-opacity motion-safe:ease-in-out ${
+                  className={`[grid-area:1/1] font-display text-[clamp(5rem,11vw,10rem)] leading-[0.85] text-black uppercase motion-safe:transition-opacity motion-safe:ease-in-out ${
                     i === active ? FADE_IN : FADE_OUT
                   }`}
                 >
@@ -356,7 +356,7 @@ export default function Timeline() {
                   aria-hidden="true"
                   className="absolute top-2 -left-[2.45rem] h-4 w-4 rounded-full border-4 border-tnt-gray bg-tnt-amber ring-2 ring-tnt-amber"
                 />
-                <p className="font-display text-5xl leading-none text-black">{ms.year}</p>
+                <p className="font-display text-5xl leading-none text-black uppercase">{ms.year}</p>
                 <p className="mt-2 font-body text-xs font-bold tracking-[0.18em] text-tnt-amber uppercase">{ms.place}</p>
                 <h3 className="mt-2 font-display text-2xl tracking-wide text-black uppercase">{ms.chapter}</h3>
                 <p className="mt-3 font-body text-base leading-relaxed text-black/70">{ms.body}</p>

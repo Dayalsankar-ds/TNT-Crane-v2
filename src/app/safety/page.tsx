@@ -230,7 +230,7 @@ export default function SafetyPage() {
             <div className="flex items-center gap-5">
               <Image src="/brand/icare-badge.png" alt="TNT iCARE safety program badge" width={976} height={1170} sizes="4rem" className="h-auto w-14" />
               <div>
-                <p className="font-display text-4xl leading-none text-black">iCare</p>
+                <p className="font-display text-4xl leading-none text-black uppercase">iCare</p>
                 <p className="mt-1 font-body text-sm text-black/60">Safety Culture</p>
               </div>
             </div>

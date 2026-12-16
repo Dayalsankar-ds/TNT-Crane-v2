@@ -353,7 +353,7 @@ export default function EquipmentGuide() {
                 <dt className="sr-only">Lifting capacity</dt>
                 <dd>
                   <span className="block font-body text-sm text-black/60">Up To</span>
-                  <span className="mt-1 block font-display text-4xl leading-none text-black lg:text-[min(2.25rem,4.2vh)]">900 Tons</span>
+                  <span className="mt-1 block font-display text-4xl leading-none text-black uppercase lg:text-[min(2.25rem,4.2vh)]">900 Tons</span>
                   <span className="mt-1.5 block font-body text-sm text-black/60">Lifting Capacity</span>
                 </dd>
               </div>

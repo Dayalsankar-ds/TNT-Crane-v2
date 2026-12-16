@@ -127,9 +127,9 @@ export default function CraneRentalContent() {
           <CraneTypeGrid tone="light" />
 
           <div className="mt-10 border-t border-black/10 pt-8">
-            <h3 className="font-body text-[11px] font-semibold tracking-[0.16em] text-tnt-meta uppercase">
+            <h4 className="font-body text-[11px] font-semibold tracking-[0.16em] text-tnt-meta uppercase">
               Also across the network
-            </h3>
+            </h4>
             <ul className="mt-4 flex flex-wrap gap-2">
               {MORE_TYPES.map((t) => (
                 <li

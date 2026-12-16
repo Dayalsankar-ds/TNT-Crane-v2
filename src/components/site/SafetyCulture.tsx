@@ -157,7 +157,7 @@ export default function SafetyCulture() {
       {/* ── COPY ─────────────────────────────────────────────────────── */}
       <div className="relative z-10 order-1 flex flex-col justify-between px-4 py-14 sm:px-6 lg:h-full lg:w-[44%] lg:py-[clamp(1rem,5vh,3.5rem)] lg:pr-6 lg:pl-[4.45vw]">
         <div>
-          <p className="font-display text-4xl leading-none text-black lg:text-[clamp(2rem,5.4vh,3rem)]">
+          <p className="font-display text-4xl leading-none text-black uppercase lg:text-[clamp(2rem,5.4vh,3rem)]">
             iCare
           </p>
           <p className="mt-2 font-body text-sm text-black/60">Safety Culture</p>

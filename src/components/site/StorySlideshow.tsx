@@ -374,7 +374,7 @@ export default function StorySlideshow() {
                     <dt className="sr-only">{s.label}</dt>
                     <dd>
                       <span
-                        className={`block font-display text-2xl leading-none tracking-wide sm:text-3xl lg:text-4xl ${
+                        className={`block font-display text-2xl leading-none tracking-wide uppercase sm:text-3xl lg:text-4xl ${
                           isActive ? "text-white" : "text-black"
                         }`}
                       >
