@@ -106,7 +106,7 @@ export default function IndustriesTabs() {
   return (
     <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
       {/* Photo stack */}
-      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-black lg:aspect-auto lg:min-h-[34rem] lg:rounded-none lg:[clip-path:polygon(0_0,100%_0,90%_100%,0_100%)]">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-black lg:aspect-auto lg:min-h-[26rem] lg:rounded-none lg:[clip-path:polygon(0_0,100%_0,90%_100%,0_100%)]">
         {SECTORS.map((s, i) => (
           <Image
             key={s.id}

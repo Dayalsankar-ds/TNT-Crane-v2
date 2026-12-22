@@ -29,6 +29,10 @@ type Seed = {
   country: Country;
   lat: number;
   lng: number;
+  /** Regional hub (client review 2026-12-17: Houston, Denver, Billings and
+   *  Atlanta), labelled "Regional Hub" so the network doesn't read as a flat
+   *  list of identical single branches. */
+  hub?: true;
 };
 
 export type Branch = Seed & {
@@ -99,7 +103,7 @@ const SEEDS: Seed[] = [
   { id: "edi", city: "Edinburg, TX", state: "Texas", region: "Rio Grande Valley", brand: "TNT Crane & Rigging", country: "US", lat: 26.281, lng: -98.1487 },
   { id: "ftw", city: "Fort Worth, TX", state: "Texas", region: "North Texas", brand: "TNT Crane & Rigging", country: "US", lat: 32.7536, lng: -97.3028 },
   { id: "fre", city: "Freeport, TX", state: "Texas", region: "Brazoria", brand: "TNT Crane & Rigging", country: "US", lat: 28.9497, lng: -95.3461 },
-  { id: "hou", city: "Houston, TX", state: "Texas", region: "Gulf Coast", brand: "TNT Crane & Rigging", country: "US", lat: 29.6796, lng: -95.4008 },
+  { id: "hou", city: "Houston, TX", state: "Texas", region: "Gulf Coast", brand: "TNT Crane & Rigging", country: "US", lat: 29.6796, lng: -95.4008, hub: true },
   { id: "mid", city: "Midland, TX", state: "Texas", region: "Permian Basin", brand: "TNT Crane & Rigging", country: "US", lat: 31.9974, lng: -102.0779 },
   { id: "nor", city: "Norco, LA", state: "Louisiana", region: "Gulf Coast", brand: "TNT Crane & Rigging", country: "US", lat: 30.0093, lng: -90.4076 },
   { id: "okc", city: "Oklahoma City, OK", state: "Oklahoma", region: "Central Oklahoma", brand: "TNT Crane & Rigging", country: "US", lat: 35.3903, lng: -97.6544 },
@@ -112,13 +116,13 @@ const SEEDS: Seed[] = [
   { id: "abq", city: "Albuquerque, NM", state: "New Mexico", region: "New Mexico", brand: "RMS Cranes", country: "US", lat: 35.005, lng: -106.6614 },
   { id: "cas", city: "Casper, WY", state: "Wyoming", region: "Wyoming", brand: "RMS Cranes", country: "US", lat: 42.8501, lng: -106.3251 },
   { id: "cos", city: "Colorado Springs, CO", state: "Colorado", region: "Southern Colorado", brand: "RMS Cranes", country: "US", lat: 38.8838, lng: -104.8095 },
-  { id: "den", city: "Denver, CO", state: "Colorado", region: "Front Range", brand: "RMS Cranes", country: "US", lat: 39.8129, lng: -104.7733 },
+  { id: "den", city: "Denver, CO", state: "Colorado", region: "Front Range", brand: "RMS Cranes", country: "US", lat: 39.8129, lng: -104.7733, hub: true },
   { id: "win", city: "Windsor, CO", state: "Colorado", region: "Northern Colorado", brand: "RMS Cranes", country: "US", lat: 40.4743, lng: -104.8812 },
   { id: "hen", city: "Henderson, CO", state: "Colorado", region: "Front Range", brand: "RMS Cranes", country: "US", lat: 39.9205, lng: -104.8658 },
 
   // Southway Crane & Rigging (12)
   { id: "alb", city: "Albany, GA", state: "Georgia", region: "Southwest Georgia", brand: "Southway Crane & Rigging", country: "US", lat: 31.5913, lng: -84.1328 },
-  { id: "atl", city: "Atlanta, GA", state: "Georgia", region: "Metro Atlanta", brand: "Southway Crane & Rigging", country: "US", lat: 33.7545, lng: -84.3898 },
+  { id: "atl", city: "Atlanta, GA", state: "Georgia", region: "Metro Atlanta", brand: "Southway Crane & Rigging", country: "US", lat: 33.7545, lng: -84.3898, hub: true },
   { id: "bhm", city: "Birmingham, AL", state: "Alabama", region: "Central Alabama", brand: "Southway Crane & Rigging", country: "US", lat: 33.5453, lng: -86.8184 },
   { id: "rgg", city: "Ringgold, GA", state: "Georgia", region: "Northwest Georgia", brand: "Southway Crane & Rigging", country: "US", lat: 34.9127, lng: -85.1319 },
   { id: "lex", city: "Lexington, SC", state: "South Carolina", region: "Midlands SC", brand: "Southway Crane & Rigging", country: "US", lat: 33.9472, lng: -81.2466 },
@@ -131,7 +135,7 @@ const SEEDS: Seed[] = [
   { id: "val", city: "Valdosta, GA", state: "Georgia", region: "South Georgia", brand: "Southway Crane & Rigging", country: "US", lat: 30.8096, lng: -83.2712 },
 
   // JMS Crane & Rigging (2)
-  { id: "bil", city: "Billings, MT", state: "Montana", region: "Southern Montana", brand: "JMS Crane & Rigging", country: "US", lat: 45.7436, lng: -108.5624 },
+  { id: "bil", city: "Billings, MT", state: "Montana", region: "Southern Montana", brand: "JMS Crane & Rigging", country: "US", lat: 45.7436, lng: -108.5624, hub: true },
   { id: "sfx", city: "Sioux Falls, SD", state: "South Dakota", region: "Eastern South Dakota", brand: "JMS Crane & Rigging", country: "US", lat: 43.5446, lng: -96.7311 },
 
   // TNT Crane & Rigging Canada (6)

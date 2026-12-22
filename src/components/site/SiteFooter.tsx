@@ -16,7 +16,7 @@
  *   4. Bottom bar: copyright, legal links, "North America".
  * Text is the design's. Links point at real destinations where one exists;
  * `href: null` renders plain text (this footer's existing convention — a
- * link that goes nowhere is a worse promise than no link): Careers, For
+ * link that goes nowhere is a worse promise than no link): For
  * Sale, YouTube (no channel found on tntcrane.com) and the four legal pages
  * have no route yet. News goes to tntcrane.com/news/ like the homepage news
  * section. Social links are tntcrane.com's own. "Wind Energy" is the
@@ -33,7 +33,8 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { slugify } from "./navigation";
+import { CAREERS_URL, slugify } from "./navigation";
+import { SERVICES, serviceHref } from "./services";
 import SocialLogo, { type SocialBrand } from "./SocialLogo";
 
 type FooterLink = { label: string; href: string | null; external?: boolean };
@@ -47,19 +48,17 @@ const COLUMNS: { heading: string; links: FooterLink[] }[] = [
       { label: "Family of Companies", href: "/#family" },
       { label: "Safety & Record", href: "/safety" },
       { label: "Contact Us", href: "/contact" },
-      { label: "Careers", href: null },
+      { label: "Careers", href: CAREERS_URL, external: true },
       { label: "News", href: "https://tntcrane.com/news/", external: true },
       { label: "For Sale", href: null },
     ],
   },
   {
     heading: "Services",
-    links: [
-      { label: "Crane Rental", href: "/services/crane-rental" },
-      { label: "Specialized Rigging", href: "/services#specialized-rigging" },
-      { label: "Lift Planning & Engineering", href: "/services#lift-planning-engineering" },
-      { label: "Wind Energy", href: "/services#specialized" },
-    ],
+    // All six, in the one site-wide order, straight from services.ts (client
+    // review 2026-12-17: the footer listed only four and carried Wind Energy,
+    // an industry rather than a service, which now lives only on /services).
+    links: SERVICES.map((s) => ({ label: s.label, href: serviceHref(s) })),
   },
   {
     heading: "Fleet",
@@ -191,9 +190,17 @@ export default function SiteFooter() {
         <div className="sm:col-span-2 lg:col-span-1">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/tnt.svg" alt="TNT Crane & Rigging" className="h-10 w-auto" />
-          <p className="mt-5 max-w-xs font-body text-sm leading-relaxed text-white/70">
-            One network. A stronger tomorrow. Providing crane rental, rigging,
-            engineering and specialized lifting solutions across North America.
+          {/* Site-wide tagline (client review 2026-12-17, the client's top pick for
+              the rest of the site); replaces "One network. A stronger
+              tomorrow." Also the About page's capabilities heading. */}
+          <p className="mt-5 font-display text-2xl leading-[1.1] text-white uppercase lg:max-xl:text-[1.05rem]">
+            One Partner. One Plan.
+            <br />
+            <span className="text-tnt-amber">Complete Execution.</span>
+          </p>
+          <p className="mt-3 max-w-xs font-body text-sm leading-relaxed text-white/70">
+            Providing crane rental, rigging, engineering and specialized
+            lifting solutions across North America.
           </p>
           <ul className="mt-6 flex gap-2.5">
             {SOCIAL.map((s) => (
@@ -299,7 +306,7 @@ export default function SiteFooter() {
       <div className="border-t border-white/10">
         <div className="flex flex-col gap-4 px-4 py-6 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-[4.45vw]">
           <p className="font-body text-sm text-white/60">
-            © {new Date().getFullYear()} TNT Crane &amp; Rigging. All rights reserved.
+            © {new Date().getFullYear()}{" "}TNT Crane &amp; Rigging. All rights reserved.
           </p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {LEGAL.map((l) => (

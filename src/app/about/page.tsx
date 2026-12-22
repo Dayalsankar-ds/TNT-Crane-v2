@@ -220,9 +220,9 @@ export default function AboutPage() {
             <Eyebrow>What We Do</Eyebrow>
             <Heading className="mt-4 text-5xl leading-[0.95] sm:text-6xl">
               <span id="capabilities-heading">
-                One partner.
+                One partner. One plan.
                 <br />
-                End-to-end capability.
+                <span className="text-tnt-amber">Complete execution.</span>
               </span>
             </Heading>
             <p className="mt-6 font-body text-lg leading-relaxed text-black/70">
@@ -269,7 +269,7 @@ export default function AboutPage() {
       <section aria-labelledby="iif-summary-heading" className="bg-white">
         <div className="grid gap-8 px-4 py-20 sm:px-6 sm:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-20 lg:px-[4.45vw]">
           <div>
-            <Kicker>Incident &amp; Injury Free</Kicker>
+            <Kicker>iCARE Safety Program</Kicker>
             <h2 className="mt-4 font-display text-5xl leading-[1.02] text-black uppercase sm:text-6xl">
               <span id="iif-summary-heading">
                 Committed to the elimination
@@ -280,7 +280,7 @@ export default function AboutPage() {
           </div>
           <div className="lg:pb-2">
             <p className="font-body text-lg leading-relaxed text-tnt-body">
-              Incident &amp; Injury Free is the commitment every company in the TNT family shares,
+              iCARE is the safety program every company in the TNT family shares,
               backed by certified crews and a lift-safety process that runs before every job.
             </p>
             <div className="mt-8">

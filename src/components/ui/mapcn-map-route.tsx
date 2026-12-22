@@ -294,7 +294,7 @@ export function BranchMap({
       el.dataset.branchId = b.id;
       el.setAttribute(
         "aria-label",
-        `${b.city} — ${b.region}, operated by ${b.brand}`,
+        `${b.city}${b.hub ? " (Regional Hub)" : ""} — ${b.region}, operated by ${b.brand}`,
       );
       const logo = BRAND_LOGO[b.brand];
       el.innerHTML =

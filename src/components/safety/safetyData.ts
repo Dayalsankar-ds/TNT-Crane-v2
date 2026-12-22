@@ -5,23 +5,16 @@
  * one company or one country it is labelled that way (COR and the Canadian
  * certifications are TNT Canada / Eagle West; the Highwire award is RMS).
  *
+ * The older "Incident & Injury Free" program content was removed 2026-12-22
+ * (client review 2026-12-17: "The page uses old program content. TNT's safety
+ * program is iCARE"). TNT's safety team still has to review the whole page; the
+ * six IIF statements are in git history if TNT wants them back.
+ *
  * No safety-performance numbers (EMR, TRIR): no family site publishes them,
  * so the page doesn't either. Add a section only when TNT supplies them.
  */
 
-/** Incident & Injury Free commitments — the wording TNT, Southway and RMS
- *  all publish on their About pages, verbatim. Moved here from the About
- *  page's IIFCommitment section so it appears once on the site. */
-export const IIF_COMMITMENTS = [
-  "We will create a world where we hold human life and its preservation as the highest of values.",
-  "We will create an environment where Incident and Injury-Free is our way of life.",
-  "We will create an organization in which “who we are” sends an unwavering message throughout the industry that we do what’s “right” because it’s the right thing to do and sets the standards for safety and performance in our industry.",
-  "We will create a culture that places the utmost value upon our families, coworkers, and ourselves.",
-  "We will create a world where our commitment to excellence equally drives our personal and professional lives.",
-  "We will create a reality where we live Incident and Injury-Free by choice, rather than mandate.",
-];
-
-/** iCare, as TNT Canada's FAQ and culture page and Eagle West's home page
+/** iCARE, as TNT Canada's FAQ and culture page and Eagle West's home page
  *  describe it. */
 export const ICARE_PRINCIPLES: { icon: string; title: string; body: string }[] = [
   {
@@ -44,10 +37,10 @@ export const ICARE_PRINCIPLES: { icon: string; title: string; body: string }[] =
 /** Hero fact strip. Each is a fact a family site publishes, labelled with
  *  who it applies to. */
 export const HERO_FACTS: { value: string; label: string }[] = [
-  { value: "IIF", label: "Incident & Injury Free, across the family" },
+  { value: "iCARE", label: "One safety program, across the family" },
   { value: "NCCCO · NCCER", label: "Certified operators in the US" },
   { value: "COR", label: "Certified safety program in Canada" },
-  { value: "Platinum", label: "Highwire Safety Award 2024, RMS Cranes" },
+  { value: "PLATINUM", label: "Highwire Safety Award 2024, RMS Cranes" },
 ];
 
 export const TRAINING: { region: string; companies: string; badges: string[]; points: string[] }[] = [
@@ -109,7 +102,6 @@ export const STANDARDS: { name: string; detail: string }[] = [
 ];
 
 export const MEMBERSHIPS: { name: string; detail: string }[] = [
-  { name: "Incident & Injury Free (IIF)", detail: "Family-wide" },
   { name: "ISNetworld", detail: "TNT Canada · Eagle West" },
   { name: "Avetta", detail: "TNT Canada · Eagle West" },
   { name: "ComplyWorks", detail: "TNT Canada · Eagle West" },

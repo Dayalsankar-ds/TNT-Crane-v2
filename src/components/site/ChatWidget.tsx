@@ -290,9 +290,13 @@ export default function ChatWidget() {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-label={open ? "Close TNT assistant" : "Open TNT assistant"}
-        className="fixed right-4 bottom-4 z-[70] flex items-center gap-2 rounded-full bg-black py-3 pr-5 pl-4 font-body text-sm font-semibold text-white shadow-lg shadow-black/30 transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-tnt-amber focus-visible:ring-offset-2 focus-visible:outline-none sm:right-6 sm:bottom-6"
+        className="fixed right-4 bottom-4 z-[70] flex items-center gap-2 rounded-full bg-tnt-amber py-3 pr-5 pl-4 font-body text-sm font-semibold text-black shadow-lg shadow-black/40 ring-1 ring-black/10 transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:outline-none sm:right-6 sm:bottom-6"
       >
-        <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 text-tnt-amber" fill="none" stroke="currentColor" strokeWidth="2">
+        {/* Amber, not black (client review 2026-12-17: the bubble "keeps
+            disappearing"). It never unmounts; the black pill simply vanished
+            against the site's black sections (hero, dark bands, quote
+            finale, footer). Amber reads on both light and dark. */}
+        <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 text-black" fill="none" stroke="currentColor" strokeWidth="2">
           {open ? (
             <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
           ) : (

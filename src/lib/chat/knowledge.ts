@@ -45,6 +45,7 @@ const SERVICES = [
     }).join("; ");
     return `- ${sv.label}: ${sv.short} Availability by company: ${who}.`;
   }),
+  "- Specialized solutions: data centers (TNT-engineered equipment including the U-Lifter and Data Lifter; no specs published, so refer questions to sales) and machinery moving for data centers, advanced manufacturing and standard manufacturing.",
   "- Specialized capabilities (regional, not network-wide): wind energy (RMS has a dedicated wind division), tower cranes (RMS), rail crane services and precast concrete (Eagle West), custom fabrication (JMS).",
   `- Where a company's availability says "contact us to confirm", tell the visitor to confirm with the team; never say the service is or isn't offered.`,
 ].join("\n");

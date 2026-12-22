@@ -60,7 +60,9 @@ export type Service = {
   page?: string;
 };
 
-/** Order follows the brief: lift, rig, move, haul, plan, store. */
+/** Order mandated by the client review (2026-12-17) and used everywhere
+ *  services are listed — nav, homepage, /services, footer, quote form:
+ *  crane rental, machinery moving, rigging, storage, haul, engineering. */
 export const SERVICES: Service[] = [
   {
     id: "crane-rental",
@@ -72,24 +74,32 @@ export const SERVICES: Service[] = [
     page: "/services/crane-rental",
   },
   {
-    id: "specialized-rigging",
-    index: "02",
-    label: "Specialized Rigging",
-    short: "Hydraulic gantries, jack-and-slide and precision positioning for loads a crane alone can't place.",
-    icon: "rigging",
-    glyph: "/icons/hook.svg",
-  },
-  {
     id: "machinery-moving",
-    index: "03",
+    index: "02",
     label: "Machinery Moving",
     short: "Relocation, installation and precise positioning of industrial equipment and plant machinery.",
     icon: "heavylift",
     glyph: "/icons/forklift.svg",
   },
   {
-    id: "heavy-haul-transport",
+    id: "specialized-rigging",
+    index: "03",
+    label: "Specialized Rigging",
+    short: "Hydraulic gantries, jack-and-slide and precision positioning for loads a crane alone can't place.",
+    icon: "rigging",
+    glyph: "/icons/hook.svg",
+  },
+  {
+    id: "industrial-storage",
     index: "04",
+    label: "Industrial Storage",
+    short: "Indoor and outdoor equipment storage and staging at selected TNT facilities.",
+    icon: "storage",
+    glyph: "/icons/cart.svg",
+  },
+  {
+    id: "heavy-haul-transport",
+    index: "05",
     label: "Heavy Haul & Transport",
     short: "Oversized and overweight industrial loads moved by specialized trailers and on-site transport.",
     icon: "transport",
@@ -97,19 +107,11 @@ export const SERVICES: Service[] = [
   },
   {
     id: "lift-planning-engineering",
-    index: "05",
+    index: "06",
     label: "Lift Planning & Engineering",
     short: "Critical lift plans, rigging diagrams and ground-bearing studies before equipment mobilizes.",
     icon: "engineering",
     glyph: "/icons/tower-crane.svg",
-  },
-  {
-    id: "industrial-storage",
-    index: "06",
-    label: "Industrial Storage",
-    short: "Indoor and outdoor equipment storage and staging at selected TNT facilities.",
-    icon: "storage",
-    glyph: "/icons/cart.svg",
   },
 ];
 
@@ -220,4 +222,4 @@ export function confirmedServices(company: CompanyId): Service[] {
 }
 
 export const CONFIRM_FALLBACK =
-  "Contact our team to confirm service availability for your project location.";
+  "Request a quote and our team will confirm availability for your project location.";

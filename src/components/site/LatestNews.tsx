@@ -96,7 +96,7 @@ export default function LatestNews() {
           {STORIES.map((s) => (
             <li key={s.title}>
               <a href={s.url} target="_blank" rel="noopener noreferrer" className="group flex h-full flex-col">
-                <div className="aspect-[379/200] overflow-hidden rounded-lg bg-black/5">
+                <div className="aspect-[379/200] overflow-hidden sm:aspect-[5/2] rounded-lg bg-black/5">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={s.photo}

@@ -40,6 +40,12 @@
  *     whole screen-tall column, which only held for ~260px of scroll).
  *     This replaced the earlier same-day "fit one screen" version (rows
  *     sharing the screen height), which left nothing to scroll.
+ *   - ROW ALIGNMENT (2026-12-22, on request): the 16rem text cap wrapped
+ *     "Relocation and precise placement…" to three lines, which pushed that
+ *     row's photo and arrow over the row below. The text now uses the full
+ *     column, every row is held to its own height, and text and arrow are
+ *     centred on the photo. The section's minimum height is 680px so six
+ *     rows of two-line text always fit on short screens.
  *   - Fonts stay Impact + Poppins per CLAUDE.md.
  * Row links: the design names don't match the catalog one-to-one, so each
  * row points at the closest /services entry: Crane Rental → its own page;
@@ -126,6 +132,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Button from "./Button";
+import { SERVICES, serviceHref, type ServiceId } from "./services";
 
 type Row = {
   index: string;
@@ -136,48 +143,51 @@ type Row = {
   href: string;
 };
 
-const ROWS: Row[] = [
-  {
-    index: "01",
-    title: "Crane Rental",
+// Six rows in the site-wide service order (client review 2026-12-17 —
+// Machinery Moving sits next to Crane Rental). Titles, ids and links come
+// from services.ts so this list can't drift from the nav and footer again;
+// only the one-line text and the photo are per-row.
+// ⚠ Industrial Storage has no warehouse photo yet: it borrows the industrial-
+// plant crawler shot as a placeholder until one is supplied.
+const ROW_ART: Record<ServiceId, { text: string; photo: string; alt: string }> = {
+  "crane-rental": {
     text: "A modern fleet for projects of any size.",
     photo: "/photos/services/figma-01-crane-rental.jpg",
     alt: "TNT all-terrain crane set up beside a glass office building",
-    href: "/services/crane-rental",
   },
-  {
-    index: "02",
-    title: "Rigging",
+  "machinery-moving": {
+    text: "Relocation and precise placement of industrial machinery.",
+    photo: "/photos/services/figma-04-industrial-services.jpg",
+    alt: "TNT forklift unloading a large wrapped component from a trailer",
+  },
+  "specialized-rigging": {
     text: "Engineered solutions for complex lifts.",
     photo: "/photos/services/figma-02-rigging.jpg",
     alt: "TNT hydraulic gantry lifting a concrete vault off a trailer",
-    href: "/services#specialized-rigging",
   },
-  {
-    index: "03",
-    title: "Heavy Lift",
-    text: "Proven capability for the toughest challenges.",
+  "industrial-storage": {
+    text: "Secure warehousing and staging for equipment.",
     photo: "/photos/services/figma-03-heavy-lift.jpg",
     alt: "Large crawler crane rigged for a heavy lift at an industrial plant",
-    href: "/services#heavy-haul-transport",
   },
-  {
-    index: "04",
-    title: "Industrial Services",
-    text: "Keeping industry moving forward.",
-    photo: "/photos/services/figma-04-industrial-services.jpg",
-    alt: "TNT forklift unloading a large wrapped component from a trailer",
-    href: "/services#machinery-moving",
+  "heavy-haul-transport": {
+    text: "Oversized and overweight loads, moved safely.",
+    photo: "/photos/rigging/spmt-modular-transport.jpg",
+    alt: "Self-propelled modular transporter carrying a large transformer",
   },
-  {
-    index: "05",
-    title: "Engineering",
+  "lift-planning-engineering": {
     text: "Lift planning and engineering for safer, smarter outcomes.",
     photo: "/photos/services/figma-05-engineering.jpg",
     alt: "All-terrain crane setting a bridge girder over a river",
-    href: "/services#lift-planning-engineering",
   },
-];
+};
+
+const ROWS: Row[] = SERVICES.map((s) => ({
+  index: s.index,
+  title: s.label,
+  href: serviceHref(s),
+  ...ROW_ART[s.id],
+}));
 
 /** The design's slanted photo frame (top edge shifted right, bottom left). */
 const SLANT = "polygon(6% 0, 100% 0, 94% 100%, 0 100%)";
@@ -186,7 +196,7 @@ export default function CoreServices() {
   return (
     <section
       id="services"
-      className="scroll-mt-[var(--chrome-h)] bg-white pb-12 text-black lg:h-[calc(100svh-var(--chrome-h))] lg:min-h-[560px] lg:pt-[clamp(1.5rem,5vh,3.5rem)] lg:pb-[clamp(1.5rem,5vh,3.5rem)]"
+      className="scroll-mt-[var(--chrome-h)] bg-white pb-12 text-black lg:h-[calc(100svh-var(--chrome-h))] lg:min-h-[680px] lg:max-xl:min-h-[780px] lg:pt-[clamp(1.5rem,5vh,3.5rem)] lg:pb-[clamp(1.5rem,5vh,3.5rem)]"
     >
       <div className="grid lg:h-full lg:grid-cols-[36%_1fr]">
         {/* ── LEFT — statement ─────────────────────────────────────── */}
@@ -233,19 +243,19 @@ export default function CoreServices() {
           </p>
         </div>
 
-        {/* ── RIGHT — the five service rows ─────────────────────────── */}
+        {/* ── RIGHT — the six service rows ─────────────────────────── */}
         <div className="flex flex-col lg:min-h-0 lg:py-[clamp(0.5rem,1.6vh,1.25rem)]">
           <ul className="flex flex-col divide-y divide-black/10 border-t border-black/10 lg:min-h-0 lg:flex-1 lg:border-t-0">
             {ROWS.map((r) => (
               <li key={r.index} className="lg:min-h-0 lg:flex-1">
                 <Link
                   href={r.href}
-                  className="group grid h-full grid-cols-1 gap-5 px-4 py-6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-tnt-amber sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-[4%] lg:py-[1.1vh] lg:pr-[clamp(1.5rem,4vw,4.5rem)] lg:pl-0"
+                  className="group grid h-full grid-cols-1 gap-5 px-4 py-6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-tnt-amber sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)] lg:items-center lg:gap-[4%] lg:py-[1.1vh] lg:pr-[clamp(1.5rem,4vw,4.5rem)] lg:pl-0"
                 >
                   {/* Slanted photo with the design's thin dark outline: a
                       black slanted plate with the photo clipped 1px inside. */}
                   <div
-                    className="relative aspect-[3/1] bg-black/80 lg:aspect-auto lg:h-full lg:min-h-[72px]"
+                    className="relative aspect-[3/1] bg-black/80 lg:aspect-auto lg:h-full"
                     style={{ clipPath: SLANT }}
                   >
                     {/* next/image + eager (2026-11-19, fix for "images are
@@ -265,19 +275,19 @@ export default function CoreServices() {
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-5 lg:gap-[clamp(1rem,2.5vw,2.75rem)]">
-                    <div className="min-w-0 flex-1 pt-1">
+                  <div className="flex items-center gap-5 lg:gap-[clamp(1rem,2.5vw,2.75rem)]">
+                    <div className="min-w-0 flex-1">
                       <span aria-hidden="true" className="block h-0.5 w-5 bg-tnt-amber" />
                       <h3 className="mt-2 font-display text-2xl leading-tight text-black uppercase transition-colors group-hover:text-tnt-amber group-focus-visible:text-tnt-amber lg:text-[clamp(1.1rem,2.7vh,1.5rem)]">
                         {r.title}
                       </h3>
-                      <p className="mt-1 max-w-[16rem] font-body text-sm leading-snug text-tnt-body lg:text-[clamp(0.8rem,1.6vh,0.9375rem)]">
+                      <p className="mt-1 max-w-md font-body text-sm leading-snug text-tnt-body lg:text-[clamp(0.8rem,1.6vh,0.9375rem)]">
                         {r.text}
                       </p>
                     </div>
                     <span
                       aria-hidden="true"
-                      className="mt-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-black/15 text-lg text-black transition-colors group-hover:border-black group-hover:bg-black group-hover:text-white group-focus-visible:border-black group-focus-visible:bg-black group-focus-visible:text-white lg:h-[clamp(2.25rem,5vh,3rem)] lg:w-[clamp(2.25rem,5vh,3rem)]"
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-black/15 text-lg text-black transition-colors group-hover:border-black group-hover:bg-black group-hover:text-white group-focus-visible:border-black group-focus-visible:bg-black group-focus-visible:text-white lg:h-[clamp(2.25rem,5vh,3rem)] lg:w-[clamp(2.25rem,5vh,3rem)]"
                     >
                       →
                     </span>

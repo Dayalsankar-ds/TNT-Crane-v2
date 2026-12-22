@@ -6,6 +6,9 @@
  * `tone`: "dark" for /services' black band, "light" for the Crane Rental
  * page's grey band (2026-10-13, on request — that section is light now).
  * Only the card chrome and text change; photos and tags are the same.
+ *
+ * COMPACT (2026-12-22, on request — "these cards look too big"): wider,
+ * shorter photos and tighter text from sm up, so both rows fit one screen.
  */
 
 import Image from "next/image";
@@ -45,7 +48,7 @@ export default function CraneTypeGrid({
               href={t.link.href}
               className={`group flex h-full flex-col overflow-hidden rounded-xl border ${t0.card} transition-colors duration-300 hover:border-tnt-amber focus-visible:ring-2 focus-visible:ring-tnt-amber focus-visible:outline-none`}
             >
-              <div className={`relative aspect-[16/10] overflow-hidden ${t0.well}`}>
+              <div className={`relative aspect-[16/9] overflow-hidden sm:aspect-[5/2] ${t0.well}`}>
                 {t.photo && !t.photo.stock && (
                   <Image
                     src={t.photo.src}
@@ -77,10 +80,10 @@ export default function CraneTypeGrid({
                   </span>
                 )}
               </div>
-              <div className="flex flex-1 flex-col p-5">
-                <h3 className={`font-display text-2xl tracking-wide uppercase ${t0.title}`}>{t.name}</h3>
-                <p className={`mt-2 flex-1 font-body text-[14px] leading-relaxed ${t0.body}`}>{t.application}</p>
-                <span className="mt-4 inline-flex items-center gap-2 font-body text-sm font-semibold text-tnt-amber">
+              <div className="flex flex-1 flex-col px-5 py-4">
+                <h3 className={`font-display text-xl tracking-wide uppercase ${t0.title}`}>{t.name}</h3>
+                <p className={`mt-1.5 flex-1 font-body text-[14px] leading-normal ${t0.body}`}>{t.application}</p>
+                <span className="mt-3 inline-flex items-center gap-2 font-body text-sm font-semibold text-tnt-amber">
                   {t.link.label}
                   <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </span>

@@ -12,7 +12,7 @@
  * Items that own real content keep their panel (About, Services, Fleet); the
  * rest are flat links with no caret. Two consequences worth knowing:
  *
- *  - Careers, News and For Sale carry `href: null`. Their routes went on
+ *  - (Careers and News have since gone live; For Sale has not.) They carried `href: null`. Their routes went on
  *    2026-08-04 and nothing replaced them, so they render inert rather than
  *    linking nowhere. Give them a destination (a section, a route, or an
  *    external ATS link — the sister sites send Careers to a Paycom ATS) and
@@ -96,6 +96,11 @@ export type NavGroup = {
   feature?: NavFeature;
 };
 
+/** TNT's Paycom job board: the same link tntcrane.com's own Careers item uses
+ *  (read from the live site 2026-12-22, per the client review). */
+export const CAREERS_URL =
+  "https://www.paycomonline.net/v4/ats/web.php/jobs?clientkey=921A8CAE26EA48232E4467BA07F7C1DA";
+
 export const NAV_GROUPS: NavGroup[] = [
   // Flat: the hero occupies #top, so this is the one item whose destination is
   // the page itself rather than a section within it.
@@ -140,6 +145,11 @@ export const NAV_GROUPS: NavGroup[] = [
       cta: "Explore all services",
     },
   },
+  // Locations — flat top-level item (2026-12-21, client review 2026-12-17:
+  // "Add a Locations tab to the top menu", replacing the Services panel's
+  // location picker). Points at the homepage branch map until a dedicated
+  // locations page is decided on.
+  { label: "Locations", href: "/#coverage", columns: [] },
   {
     // Renamed from "Equipment" on 2026-09-10 to the client's "Fleet", then
     // to "Load Chart" on 2026-09-23, on request.
@@ -174,7 +184,7 @@ export const NAV_GROUPS: NavGroup[] = [
       eyebrow: "About the Fleet",
       title: "46 all-terrain models",
       blurb:
-        "75 to 900 tons, every make TNT runs — search and filter the full chart by make or tonnage.",
+        "All-terrain cranes from 75 to 900 tons, across every make in TNT's fleet. Search and filter load charts by make and tonnage.",
       href: "/load-chart/all-terrain-cranes#capacity-chart",
       cta: "View Capacity Chart",
     },
@@ -199,7 +209,7 @@ export const NAV_GROUPS: NavGroup[] = [
   // page or homepage section, so there is nothing honest to point at yet —
   // see the `href` docs on NavGroup above. Careers was removed for Contact
   // Us and brought back beside it the same day (2026-10-08, on request).
-  { label: "Careers", href: null, columns: [] },
+  { label: "Careers", href: CAREERS_URL, columns: [] },
   { label: "News", href: "/news", columns: [] }, // /news built 2026-11-17
   { label: "For Sale", href: null, columns: [] },
   // "Contact us" removed as a top-level item 2026-09-11, on request. It
@@ -515,7 +525,7 @@ const COMPANY_FEATURE: Record<CompanyId, NavFeature> = {
   "tnt-canada": {
     eyebrow: "Alberta",
     title: "TNT Crane & Rigging Canada",
-    blurb: "Six Alberta branches, from Fort McMurray to Medicine Hat. Contact our team to confirm services for your project.",
+    blurb: "Six Alberta branches, from Fort McMurray to Medicine Hat. Request a quote for services at your project location.",
     href: "/contact",
     cta: "Contact our team",
   },

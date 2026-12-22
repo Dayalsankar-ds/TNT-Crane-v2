@@ -106,8 +106,6 @@ export default function Home() {
         {/* Fleet catalog — dark band #1, follows Services. */}
         <EquipmentGuide /> {/* rigging & attachments catalog — dark band #1 */}
 
-        {/* Where we are */}
-        <CoverageMap /> {/* nearest branch — dark band #2 (glass) */}
 
         {/* Case Studies hidden 2026-09-15, on request ("just hide, don't
             delete") — CaseStudies.tsx is untouched on disk, just unrendered;
@@ -125,6 +123,11 @@ export default function Home() {
         {/* Latest From TNT — news cards, white (Figma, added 2026-11-04,
             on request, directly after Safety). */}
         <LatestNews />
+
+        {/* Where we are — moved to the bottom of the page, just above the
+            quote finale (client review 2026-12-17: "Map: keep it at the
+            bottom"). */}
+        <CoverageMap />
 
         {/* Convert — the dark finale */}
         {/* "Reach the nearest team" (ContactSection) removed from the

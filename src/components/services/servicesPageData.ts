@@ -184,7 +184,25 @@ export type Specialized = {
   note?: string;
 };
 
+// Data centers first, then Machinery Moving (client review 2026-12-17).
+// ⚠ AWAITING CLIENT DETAILS: the equipment names and the three machinery-moving
+// sectors are the client's own words from that review. No capacities, specs
+// or descriptions have been supplied, so none are stated.
 export const SPECIALIZED: Specialized[] = [
+  {
+    id: "data-centers",
+    title: "Data Centers",
+    provider: "TNT-engineered equipment",
+    items: ["U-Lifter", "Data Lifter", "Data center equipment moving and placement"],
+    link: { href: "/contact?service=machinery-moving#contact-form", label: "Discuss a data center project" },
+  },
+  {
+    id: "machinery-moving-sectors",
+    title: "Machinery Moving",
+    provider: "TNT Crane & Rigging",
+    items: ["Data centers", "Advanced manufacturing", "Standard manufacturing"],
+    link: { href: "#machinery-moving", label: "See Machinery Moving" },
+  },
   {
     id: "wind-energy",
     title: "Wind Energy",

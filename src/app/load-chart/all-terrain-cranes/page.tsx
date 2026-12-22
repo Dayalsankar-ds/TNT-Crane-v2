@@ -112,9 +112,9 @@ export default function AllTerrainCranesPage() {
           <p className="mt-6 max-w-2xl font-body text-base leading-relaxed text-white/80 sm:text-lg">
             All-terrain cranes combine highway-legal travel with off-road
             stability — one machine that drives to the job and works once
-            it&rsquo;s there, without a separate carrier. {ALL_TERRAIN_MODELS.length}{" "}
-            models on file below, rated from {MIN_CAPACITY} to{" "}
-            {MAX_CAPACITY} tons.
+            it&rsquo;s there, without a separate carrier. TNT&rsquo;s fleet includes{" "}
+            {ALL_TERRAIN_MODELS.length} all-terrain models, rated from {MIN_CAPACITY} to{" "}
+            {MAX_CAPACITY} tons. Search and filter load charts by make and tonnage below.
           </p>
         </div>
       </section>

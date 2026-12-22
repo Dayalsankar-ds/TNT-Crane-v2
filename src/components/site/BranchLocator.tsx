@@ -211,7 +211,10 @@ export default function BranchLocator({ branches }: BranchLocatorData) {
           with the full-bleed sections above instead of sitting in a 1280px
           column with wide margins on big screens. */}
       <div className="w-full px-4 py-20 sm:px-6 sm:py-28 lg:px-[4.45vw]">
-        <div className="max-w-2xl">
+        {/* BALANCED (client review 2026-12-17: "the location bar on one side makes
+            the layout feel uneven"): heading and filters centred, and the two
+            panels below share one width, inset and height. */}
+        <div className="mx-auto max-w-2xl text-center">
           <p className="font-body text-[13px] font-bold tracking-[0.18em] text-tnt-amber uppercase">
             North American Coverage
           </p>
@@ -227,7 +230,7 @@ export default function BranchLocator({ branches }: BranchLocatorData) {
         </div>
 
         {/* Country filter */}
-        <div className="mt-8 flex flex-wrap gap-2">
+        <div className="mt-8 flex flex-wrap justify-center gap-2">
           {COUNTRIES.map((c) => {
             const on = country === c.id;
             return (
@@ -259,7 +262,7 @@ export default function BranchLocator({ branches }: BranchLocatorData) {
         <div className="relative mt-10 flex flex-col gap-6 xl:h-[600px]">
           {/* ── Search + results ───────────────────────────────────────── */}
           <div
-            className="rounded-2xl p-4 xl:absolute xl:top-8 xl:left-[60px] xl:z-10 xl:w-[17rem] xl:shadow-2xl border border-black/10 bg-white"
+            className="flex flex-col rounded-2xl p-4 xl:absolute xl:top-8 xl:bottom-14 xl:left-[60px] xl:z-10 xl:w-[18.5rem] xl:shadow-2xl border border-black/10 bg-white"
           >
             <label htmlFor="branch-search" className="sr-only">
               Search by city, state, ZIP code, or branch
@@ -293,7 +296,7 @@ export default function BranchLocator({ branches }: BranchLocatorData) {
                 matching `overscroll-behavior` rule is in globals.css. */}
             <ul
               data-lenis-prevent
-              className="mt-3 max-h-64 space-y-1 overflow-y-auto overscroll-contain pr-1 lg:max-h-[26rem]"
+              className="mt-3 max-h-64 space-y-1 overflow-y-auto overscroll-contain pr-1 lg:max-h-[26rem] xl:max-h-none xl:min-h-0 xl:flex-1"
             >
               {postalNotFound ? (
                 <li className="px-2 py-2 font-body text-sm text-black/50">
@@ -325,7 +328,14 @@ export default function BranchLocator({ branches }: BranchLocatorData) {
                       className="mt-0.5 h-4 w-4 shrink-0 text-tnt-amber"
                     />
                     <span className="min-w-0 flex-1">
-                      <span className="block">{b.city}</span>
+                      <span className="block">
+                        {b.city}
+                        {b.hub && (
+                          <span className="ml-1.5 font-body text-[11px] font-semibold whitespace-nowrap text-tnt-amber">
+                            (Regional Hub)
+                          </span>
+                        )}
+                      </span>
                       <span className="block truncate font-body text-[11px] font-normal text-black/45">
                         {b.brand}
                       </span>
@@ -367,10 +377,11 @@ export default function BranchLocator({ branches }: BranchLocatorData) {
           {/* ── Branch detail ──────────────────────────────────────────── */}
           {selected ? (
             <div
-              className="rounded-2xl p-5 xl:absolute xl:top-8 xl:right-[60px] xl:z-10 xl:w-[19rem] xl:shadow-2xl border border-black/10 bg-white"
+              data-lenis-prevent
+              className="flex flex-col rounded-2xl p-5 xl:absolute xl:top-8 xl:bottom-14 xl:right-[60px] xl:z-10 xl:w-[18.5rem] xl:overflow-y-auto xl:shadow-2xl border border-black/10 bg-white"
             >
               <p className="font-body text-[11px] font-bold tracking-[0.18em] text-tnt-amber uppercase">
-                {selected.region}
+                {selected.hub ? `Regional Hub · ${selected.region}` : selected.region}
               </p>
               <p className="mt-1 font-display text-2xl tracking-wide text-black uppercase">
                 {selected.city}
@@ -481,14 +492,14 @@ export default function BranchLocator({ branches }: BranchLocatorData) {
               <Button
                 href="#quote"
                 variant="primary"
-                className="mt-6 w-full justify-center"
+                className="mt-6 w-full shrink-0 justify-center xl:mt-auto"
               >
                 Request a Quote
               </Button>
             </div>
           ) : (
             <div
-              className="rounded-2xl p-5 xl:absolute xl:top-8 xl:right-[60px] xl:z-10 xl:w-[19rem] xl:shadow-2xl border border-black/10 bg-white"
+              className="flex flex-col rounded-2xl p-5 xl:absolute xl:top-8 xl:bottom-14 xl:right-[60px] xl:z-10 xl:w-[18.5rem] xl:overflow-y-auto xl:shadow-2xl border border-black/10 bg-white"
             >
               <p className="font-body text-sm text-black/50">
                 Select a branch to see its services and contact options.

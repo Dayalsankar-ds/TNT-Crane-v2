@@ -112,7 +112,7 @@ export default function FamilyOfCompanies() {
   return (
     <section id="family" className="grid bg-white lg:grid-cols-[2fr_3fr]">
       {/* Left — brand panel */}
-      <div className="border-b border-black/10 px-6 py-16 sm:px-10 sm:py-20 lg:border-r lg:border-b-0 lg:px-16 lg:py-24 xl:px-20">
+      <div className="border-b border-black/10 px-6 py-16 sm:px-10 sm:py-20 lg:border-r lg:border-b-0 lg:px-16 lg:py-16 xl:px-20">
         <p className="flex items-center gap-4 font-body text-[13px] font-bold tracking-[0.18em] text-tnt-amber uppercase">
           <span aria-hidden="true" className="h-px w-9 bg-tnt-amber" />
           The TNT Family of Companies
@@ -140,11 +140,11 @@ export default function FamilyOfCompanies() {
           </div>
         </div>
 
-        <dl className="mt-12 grid max-w-md grid-cols-2 border-t border-black/15">
+        <dl className="mt-9 grid max-w-md grid-cols-2 border-t border-black/15">
           {STATS.map((s, i) => (
             <div
               key={s.label}
-              className={`py-7 ${i % 2 === 0 ? "border-r border-black/15 pr-6" : "pl-8"} ${
+              className={`py-5 ${i % 2 === 0 ? "border-r border-black/15 pr-6" : "pl-8"} ${
                 i < 2 ? "border-b border-black/15" : ""
               }`}
             >
@@ -161,10 +161,10 @@ export default function FamilyOfCompanies() {
       </div>
 
       {/* Right — operating companies */}
-      <div className="bg-[#f5f4f0] px-6 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24 xl:px-20">
+      <div className="bg-[#f5f4f0] px-6 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-16 xl:px-20">
         {/* The "Operating companies" label that sat left of this button was
             removed 2026-10-23, on request; the button stays right-aligned. */}
-        <div className="flex items-center justify-end gap-4 border-b border-black/70 pb-8">
+        <div className="flex items-center justify-end gap-4 border-b border-black/70 pb-6">
           <Button href="/#coverage" variant="primary" className="shrink-0">
             Find your nearest branch
           </Button>
@@ -195,7 +195,7 @@ export default function FamilyOfCompanies() {
             return (
             <li
               key={c.name}
-              className={`flex flex-col gap-6 py-8 sm:py-10 ${
+              className={`flex flex-col gap-6 py-6 sm:py-7 ${
                 lone
                   ? "sm:col-span-2 sm:items-center sm:text-center"
                   : left
@@ -209,7 +209,7 @@ export default function FamilyOfCompanies() {
                 href={c.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`group flex flex-1 flex-col gap-6 rounded-sm outline-offset-8 focus-visible:outline-2 focus-visible:outline-tnt-amber ${lone ? "sm:items-center" : ""}`}
+                className={`group flex flex-1 flex-col gap-4 rounded-sm outline-offset-8 focus-visible:outline-2 focus-visible:outline-tnt-amber ${lone ? "sm:items-center" : ""}`}
               >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={c.logo} alt="" className={`h-11 w-auto max-w-full self-start object-contain sm:h-12 ${lone ? "sm:self-center" : ""}`} />

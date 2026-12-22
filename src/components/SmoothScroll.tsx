@@ -103,10 +103,26 @@ export default function SmoothScroll() {
     // passes cover anything the observer misses. Absolutely-positioned scrub
     // elements (the expanding card, translated titles) don't change body
     // height, so this never feeds back on itself during an animation.
+    //
+    // LENIS MUST RE-MEASURE TOO (2026-12-21 fix — client review 2026-12-17:
+    // "Scrolling stops at the 'project planning to project execution'
+    // section. Dragging the scroll bar works, but the mouse wheel stops
+    // responding"). Lenis caches the page's scroll height and only re-reads
+    // it when its content element — <html> — changes size. But <html> is
+    // `h-full` (layout.tsx), pinned to the viewport height, so it NEVER
+    // changes size: Lenis kept the height it measured at boot, and once late
+    // content (images, CraneTypeGrid, fonts) grew the page, the wheel hit an
+    // invisible floor at the old bottom while the native scrollbar (which
+    // reads the real height) still went further. Reproduced by growing
+    // /services 3000px after load: the wheel stopped exactly 3000px short.
+    // lenis.resize() on the same body-resize signal keeps its limit current.
     let refreshRaf = 0;
     const scheduleRefresh = () => {
       cancelAnimationFrame(refreshRaf);
-      refreshRaf = requestAnimationFrame(() => ScrollTrigger.refresh());
+      refreshRaf = requestAnimationFrame(() => {
+        lenis.resize();
+        ScrollTrigger.refresh();
+      });
     };
     const ro = new ResizeObserver(scheduleRefresh);
     ro.observe(document.body);

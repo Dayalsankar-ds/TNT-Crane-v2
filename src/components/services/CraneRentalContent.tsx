@@ -87,7 +87,7 @@ export default function CraneRentalContent() {
             </div>
           </div>
           {DETAIL.photo && (
-            <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-black">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-black">
               <Image
                 src={DETAIL.photo.src}
                 alt={DETAIL.photo.alt}
@@ -184,7 +184,13 @@ export default function CraneRentalContent() {
                     {cell.note ?? " "}
                   </p>
                   <div className="flex flex-wrap items-center gap-3 md:justify-end">
-                    <StatusBadge status={cell.status} />
+                    {cell.status === "unconfirmed" ? (
+                      <Button href="/contact?service=crane-rental#contact-form" variant="primary" className="shrink-0">
+                        Request a Quote<span className="sr-only"> from {c.short}</span>
+                      </Button>
+                    ) : (
+                      <StatusBadge status={cell.status} />
+                    )}
                     <a
                       href="/contact#regional-contacts"
                       className="font-body text-[13px] font-semibold whitespace-nowrap text-tnt-amber hover:text-black focus-visible:ring-2 focus-visible:ring-tnt-amber focus-visible:outline-none"
@@ -214,13 +220,13 @@ export default function CraneRentalContent() {
           <ul className="mt-12 grid gap-5 md:grid-cols-3">
             {CRANE_SPECIALTIES.map((c) => (
               <li key={c.id}>
-                <article className="flex h-full flex-col rounded-xl border border-black/10 bg-white p-6 transition-colors duration-300 hover:border-tnt-amber">
+                <article className="flex h-full flex-col rounded-xl border border-black/10 bg-white p-5 transition-colors duration-300 hover:border-tnt-amber">
                   <span className="inline-flex w-fit items-center gap-2 rounded-full border border-tnt-amber/50 bg-tnt-amber/10 px-3 py-1 font-body text-[11px] font-semibold text-black">
                     <Icon name="pin" className="h-3.5 w-3.5 text-tnt-amber" />
                     {c.provider}
                   </span>
-                  <h3 className="mt-5 font-display text-2xl text-black uppercase">{c.title}</h3>
-                  <ul className="mt-3 flex-1 space-y-1.5">
+                  <h3 className="mt-4 font-display text-xl text-black uppercase">{c.title}</h3>
+                  <ul className="mt-2.5 flex-1 space-y-1">
                     {c.items.map((i) => (
                       <li key={i} className="flex items-start gap-2 font-body text-[14px] text-black/65">
                         <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-tnt-amber" />
@@ -228,7 +234,7 @@ export default function CraneRentalContent() {
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-6">
+                  <div className="mt-4">
                     <Button href={c.link.href} variant="link">
                       {c.link.label}
                     </Button>

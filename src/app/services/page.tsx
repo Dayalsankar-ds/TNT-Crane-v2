@@ -176,7 +176,7 @@ export default function ServicesPage() {
 
           <div className="mt-14 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-6">
             {/* Photo tile + family roll call */}
-            <div className="relative min-h-[26rem] overflow-hidden rounded-2xl bg-black lg:min-h-0">
+            <div className="relative min-h-[22rem] overflow-hidden rounded-2xl bg-black lg:min-h-0">
               <Image
                 src="/photos/tnt-crawler-bridge-lift.jpg"
                 alt="A TNT crawler crane lifting a bridge section"
@@ -212,15 +212,15 @@ export default function ServicesPage() {
               {KEY_MESSAGES.map((m) => (
                 <li
                   key={m.title}
-                  className="group flex flex-col rounded-2xl border border-black/[0.06] bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-tnt-amber hover:shadow-[0_18px_40px_-20px_rgba(0,0,0,0.35)] sm:p-7"
+                  className="group flex flex-col rounded-2xl border border-black/[0.06] bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-tnt-amber hover:shadow-[0_18px_40px_-20px_rgba(0,0,0,0.35)] sm:p-6"
                 >
                   <div className="flex items-start">
-                    <span className="grid h-14 w-14 place-items-center rounded-xl bg-tnt-amber/15 text-black transition-colors group-hover:bg-tnt-amber">
-                      <Icon name={m.icon} className="h-7 w-7" strokeWidth={1.6} />
+                    <span className="grid h-11 w-11 place-items-center rounded-xl bg-tnt-amber/15 text-black transition-colors group-hover:bg-tnt-amber">
+                      <Icon name={m.icon} className="h-6 w-6" strokeWidth={1.6} />
                     </span>
                   </div>
-                  <h3 className="mt-8 font-display text-2xl leading-tight text-black uppercase">{m.title}</h3>
-                  <p className="mt-3 font-body text-base leading-relaxed text-tnt-body">{m.body}</p>
+                  <h3 className="mt-4 font-display text-xl leading-tight text-black uppercase">{m.title}</h3>
+                  <p className="mt-2 font-body text-[15px] leading-relaxed text-tnt-body">{m.body}</p>
                 </li>
               ))}
             </ul>
@@ -245,6 +245,8 @@ export default function ServicesPage() {
             </p>
           </div>
 
+          {/* COMPACT CARDS (2026-12-22, on request — cards site-wide looked too
+              big): photos and padding on this page's cards were tightened. */}
           {/* Two across, not three: each card carries its capability list, and
               at three across the chips wrap into a column of one-word rows.
               Not a stretched-link card — each has its own CTA and expandable
@@ -260,7 +262,7 @@ export default function ServicesPage() {
                     aria-labelledby={`${s.id}-title`}
                     className="group flex h-full flex-col overflow-hidden rounded-xl border border-black/10 bg-white transition-[border-color,translate] duration-300 ease-out hover:-translate-y-0.5 hover:border-tnt-amber motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                   >
-                    <div className="relative aspect-[16/8] overflow-hidden bg-black">
+                    <div className="relative aspect-[16/8] overflow-hidden sm:aspect-[3/1] bg-black">
                       {d.photo ? (
                         <Image
                           src={d.photo.src}
@@ -279,19 +281,19 @@ export default function ServicesPage() {
                       )}
                     </div>
 
-                    <div className="flex flex-1 flex-col p-6 sm:p-8">
-                      <h3 id={`${s.id}-title`} className="font-display text-3xl text-black uppercase">
+                    <div className="flex flex-1 flex-col p-5 sm:p-6">
+                      <h3 id={`${s.id}-title`} className="font-display text-2xl text-black uppercase">
                         {s.label}
                       </h3>
-                      <p className="mt-3 font-body text-base leading-relaxed text-tnt-body">{d.description}</p>
+                      <p className="mt-2 font-body text-[15px] leading-relaxed text-tnt-body">{d.description}</p>
 
-                      <p className="mt-6 font-body text-[11px] font-semibold tracking-[0.16em] text-tnt-meta uppercase">
+                      <p className="mt-4 font-body text-[11px] font-semibold tracking-[0.16em] text-tnt-meta uppercase">
                         {d.listLabel}
                       </p>
                       <Chips items={d.items} />
 
                       {d.extra && (
-                        <details className="group/more mt-5">
+                        <details className="group/more mt-4">
                           <summary className="flex cursor-pointer list-none items-center gap-2 font-body text-[13px] font-semibold text-black hover:text-tnt-amber focus-visible:ring-2 focus-visible:ring-tnt-amber focus-visible:outline-none [&::-webkit-details-marker]:hidden">
                             <Icon name="arrow" className="h-3.5 w-3.5 text-tnt-amber transition-transform group-open/more:rotate-90" />
                             {d.extra.label}
@@ -301,15 +303,23 @@ export default function ServicesPage() {
                       )}
 
                       {d.scope && (
-                        <p className="mt-5 font-body text-[13px] leading-relaxed text-black/50">{d.scope}</p>
+                        <p className="mt-3 font-body text-[13px] leading-normal text-black/50">{d.scope}</p>
                       )}
 
-                      <div className="mt-auto pt-6">
-                        <div className="flex flex-col gap-4 border-t border-black/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
-                          <p className="font-body text-[13px] text-black/60">
-                            <span className="font-semibold text-black">Offered directly by: </span>
-                            {providers.length ? providers.join(" · ") : "contact our team to confirm"}
-                          </p>
+                      <div className="mt-auto pt-4">
+                        <div className="flex flex-col gap-4 border-t border-black/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
+                          {/* No "contact our team to confirm" fallback (client
+                              review 2026-12-17): with no direct provider the
+                              line is left out and the Request a Quote button
+                              beside it carries the ask. */}
+                          {providers.length ? (
+                            <p className="font-body text-[13px] text-black/60">
+                              <span className="font-semibold text-black">Offered directly by: </span>
+                              {providers.join(" · ")}
+                            </p>
+                          ) : (
+                            <span aria-hidden="true" />
+                          )}
                           {/* A service with its own page sends people there
                               (the page carries the quote form); the rest go
                               straight to /contact with the service set. */}
@@ -353,16 +363,22 @@ export default function ServicesPage() {
             </p>
           </div>
 
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {SPECIALIZED.map((c) => (
-              <li key={c.id} id={c.id} className="scroll-mt-32">
-                <article className="flex h-full flex-col rounded-xl border border-black/10 bg-white p-6 transition-colors duration-300 hover:border-tnt-amber">
+          {/* Seven cards in even rows: 2 / 3 / 2 on desktop, last one full
+              width on tablets, so no row ends in a gap. */}
+          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
+            {SPECIALIZED.map((c, i) => (
+              <li
+                key={c.id}
+                id={c.id}
+                className={`scroll-mt-32 sm:last:col-span-2 ${i < 2 || i > 4 ? "lg:col-span-3 lg:last:col-span-3" : "lg:col-span-2"}`}
+              >
+                <article className="flex h-full flex-col rounded-xl border border-black/10 bg-white p-5 transition-colors duration-300 hover:border-tnt-amber">
                   <span className="inline-flex w-fit items-center gap-2 rounded-full border border-tnt-amber/50 bg-tnt-amber/10 px-3 py-1 font-body text-[11px] font-semibold text-black">
                     <Icon name="pin" className="h-3.5 w-3.5 text-tnt-amber" />
                     {c.provider}
                   </span>
-                  <h3 className="mt-5 font-display text-2xl text-black uppercase">{c.title}</h3>
-                  <ul className="mt-3 flex-1 space-y-1.5">
+                  <h3 className="mt-4 font-display text-xl text-black uppercase">{c.title}</h3>
+                  <ul className="mt-2.5 flex-1 space-y-1">
                     {c.items.map((i) => (
                       <li key={i} className="flex items-start gap-2 font-body text-[14px] text-black/65">
                         <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-tnt-amber" />
@@ -371,7 +387,7 @@ export default function ServicesPage() {
                     ))}
                   </ul>
                   {c.note && <p className="mt-4 font-body text-[13px] text-black/50">{c.note}</p>}
-                  <div className="mt-6">
+                  <div className="mt-4">
                     <Button href={c.link.href} variant="link">
                       {c.link.label}
                     </Button>
@@ -490,10 +506,10 @@ export default function ServicesPage() {
             {PROJECTS.map((p) => (
               <li key={p.photo.src}>
                 <article className="h-full overflow-hidden rounded-xl border border-black/10 bg-white">
-                  <div className="relative aspect-[4/3]">
+                  <div className="relative aspect-[16/9] md:aspect-[2/1]">
                     <Image src={p.photo.src} alt={p.photo.alt} fill sizes="(min-width: 768px) 30vw, 100vw" className="object-cover" />
                   </div>
-                  <div className="p-5">
+                  <div className="px-5 py-4">
                     <p className="font-body text-[11px] font-semibold tracking-[0.16em] text-tnt-amber uppercase">{p.service}</p>
                     <h3 className="mt-2 font-display text-xl text-black uppercase">{p.category}</h3>
                     <p className="mt-3 inline-flex rounded-full border border-black/15 px-3 py-1 font-body text-[12px] text-black/55">
@@ -521,16 +537,16 @@ export default function ServicesPage() {
             </h2>
           </div>
           <div className="mt-12 grid gap-6 lg:grid-cols-2">
-            <article className="flex flex-col rounded-xl bg-black p-8 text-white sm:p-10">
+            <article className="flex flex-col rounded-xl bg-black p-6 text-white sm:p-8">
               <span className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-tnt-amber/15 text-tnt-amber">
                 <Icon name="engineering" className="h-6 w-6" />
               </span>
-              <h3 className="mt-6 font-display text-3xl uppercase">Engineering expertise</h3>
+              <h3 className="mt-4 font-display text-2xl uppercase">Engineering expertise</h3>
               <p className="mt-3 font-body text-base leading-relaxed text-white/70">
                 Complex lifting operations call for careful planning, technical analysis and the right
                 equipment for the job.
               </p>
-              <ul className="mt-6 flex-1 space-y-2">
+              <ul className="mt-4 flex-1 space-y-1.5">
                 {ENGINEERING_POINTS.map((p) => (
                   <li key={p} className="flex items-start gap-3 font-body text-[15px] text-white/80">
                     <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-tnt-amber" />
@@ -538,14 +554,14 @@ export default function ServicesPage() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-8">
+              <div className="mt-6">
                 <Button href="#lift-planning-engineering" variant="primary" onDark>
                   Explore Engineering
                 </Button>
               </div>
             </article>
 
-            <article className="flex flex-col rounded-xl bg-tnt-gray p-8 sm:p-10">
+            <article className="flex flex-col rounded-xl bg-tnt-gray p-6 sm:p-8">
               <div>
                 <Image
                   src="/brand/icare-badge.png"
@@ -553,10 +569,10 @@ export default function ServicesPage() {
                   width={976}
                   height={1170}
                   sizes="5rem"
-                  className="h-auto w-16 sm:w-20"
+                  className="h-auto w-14"
                 />
               </div>
-              <h3 className="mt-6 font-display text-3xl text-black uppercase">Safety commitment</h3>
+              <h3 className="mt-4 font-display text-2xl text-black uppercase">Safety commitment</h3>
               <p className="mt-3 font-body text-base leading-relaxed text-tnt-body">
                 Safety is an essential consideration throughout TNT&rsquo;s lifting, rigging and
                 industrial operations, and iCARE is the program every company in the family works to.
@@ -566,7 +582,7 @@ export default function ServicesPage() {
               <p className="mt-3 flex-1 font-body text-base leading-relaxed text-tnt-body">
                 See how planning, training and inspection come together on every lift.
               </p>
-              <div className="mt-8">
+              <div className="mt-6">
                 <Button href="/safety" variant="primary">
                   Our Safety Commitment
                 </Button>

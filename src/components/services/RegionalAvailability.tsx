@@ -130,13 +130,22 @@ export default function RegionalAvailability() {
                   {cell.note && <p className="mt-0.5 font-body text-[13px] text-black/55">{cell.note}</p>}
                 </div>
                 <div className="flex items-center gap-3">
-                  <StatusBadge status={cell.status} />
-                  {cell.status !== "not_offered" && (
+                  {/* Unconfirmed shows the site-wide Request a Quote button
+                      instead of a "Contact us to confirm" pill (client review
+                      2026-12-17). */}
+                  {cell.status === "unconfirmed" ? (
+                    <Button href={`/contact?service=${s.id}#contact-form`} variant="primary" className="shrink-0">
+                      Request a Quote<span className="sr-only"> for {s.label}</span>
+                    </Button>
+                  ) : (
+                    <StatusBadge status={cell.status} />
+                  )}
+                  {(cell.status === "direct" || cell.status === "network") && (
                     <a
                       href={`/contact?service=${s.id}#contact-form`}
                       className="font-body text-[13px] font-semibold whitespace-nowrap text-tnt-amber hover:text-black focus-visible:ring-2 focus-visible:ring-tnt-amber focus-visible:outline-none"
                     >
-                      {cell.status === "unconfirmed" ? "Ask us" : "Request a quote"}
+                      Request a quote
                       <span className="sr-only"> for {s.label}</span>
                     </a>
                   )}
@@ -148,7 +157,7 @@ export default function RegionalAvailability() {
       </div>
 
       {/* Legend — the statuses mean something specific; say what. */}
-      <dl className="mt-6 grid gap-4 font-body text-[13px] text-black/60 sm:grid-cols-3">
+      <dl className="mt-6 grid gap-4 font-body text-[13px] text-black/60 sm:grid-cols-2">
         <div className="flex items-start gap-3">
           <dt><StatusBadge status="direct" /></dt>
           <dd>Listed on the company&rsquo;s own services.</dd>
@@ -156,10 +165,6 @@ export default function RegionalAvailability() {
         <div className="flex items-start gap-3">
           <dt><StatusBadge status="network" /></dt>
           <dd>Sourced through another TNT company.</dd>
-        </div>
-        <div className="flex items-start gap-3">
-          <dt><StatusBadge status="unconfirmed" /></dt>
-          <dd>Not yet confirmed. It may still be available, so ask our team.</dd>
         </div>
       </dl>
     </div>

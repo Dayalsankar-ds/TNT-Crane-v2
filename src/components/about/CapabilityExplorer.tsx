@@ -89,11 +89,11 @@ export default function CapabilityExplorer() {
         className="relative order-2 overflow-hidden rounded-xl bg-black lg:order-1"
       >
         {/* EQUAL HEIGHTS (2026-11-13, on request — "needs to match the
-            height of the image"): the photo keeps its 16:10 shape where it
+            height of the image"): the photo keeps its shape (2:1 from lg) where it
             can (lg:h-full only stretches it when the list needs more room),
             and the list's rows grow evenly (lg:flex-1) to fill the same
             height, so both columns always end on the same line. */}
-        <div className="relative aspect-[16/10] lg:h-full">
+        <div className="relative aspect-[16/10] lg:aspect-[2/1] lg:h-full">
           {CAPABILITIES.map((c, i) =>
             c.photo ? (
               <Image
@@ -120,7 +120,7 @@ export default function CapabilityExplorer() {
         </div>
         <div
           key={cap.id}
-          className="p-6 sm:p-8 lg:absolute lg:inset-x-0 lg:bottom-0 motion-safe:animate-[about-fade-up_400ms_cubic-bezier(0.22,1,0.36,1)]"
+          className="p-5 sm:p-6 lg:absolute lg:inset-x-0 lg:bottom-0 motion-safe:animate-[about-fade-up_400ms_cubic-bezier(0.22,1,0.36,1)]"
         >
           <h3 className="font-display text-3xl tracking-wide text-white uppercase sm:text-4xl">{cap.title}</h3>
           <p className="mt-3 max-w-xl font-body text-base leading-relaxed text-white/80 sm:text-lg">{cap.body}</p>
@@ -149,7 +149,7 @@ export default function CapabilityExplorer() {
               aria-controls="capability-panel"
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(i)}
-              className={`group flex items-center gap-4 border-b border-black/10 py-4 text-left lg:flex-1 transition-colors focus-visible:ring-2 focus-visible:ring-tnt-amber focus-visible:outline-none focus-visible:ring-inset ${
+              className={`group flex items-center gap-4 border-b border-black/10 py-3 text-left lg:flex-1 transition-colors focus-visible:ring-2 focus-visible:ring-tnt-amber focus-visible:outline-none focus-visible:ring-inset ${
                 selected ? "text-black" : "text-black/50 hover:text-black"
               }`}
             >

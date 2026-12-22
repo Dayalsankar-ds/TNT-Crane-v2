@@ -95,16 +95,16 @@ const tile = "relative overflow-hidden rounded-2xl";
 
 export default function FamilyBento() {
   return (
-    <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:auto-rows-[minmax(12.5rem,auto)] lg:grid-cols-4">
+    <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:auto-rows-[minmax(10rem,auto)] lg:grid-cols-4">
       {/* A — years, photo through the numerals */}
-      <div className={`${tile} flex flex-col justify-between bg-white p-7 sm:col-span-2 sm:p-9 lg:row-span-2`}>
+      <div className={`${tile} flex flex-col justify-between bg-white p-6 sm:col-span-2 sm:p-7 lg:row-span-2`}>
         <p className="font-body text-xs font-bold tracking-[0.18em] text-black/50 uppercase">
           Since {FOUNDED} · Houston, Texas
         </p>
         <p
           aria-hidden="true"
           suppressHydrationWarning
-          className="my-4 bg-cover bg-center bg-clip-text font-display text-[12rem] leading-[0.8] text-transparent sm:text-[16rem] lg:text-[clamp(14rem,24vw,24rem)]"
+          className="my-4 bg-cover bg-center bg-clip-text font-display text-[12rem] leading-[0.8] text-transparent sm:text-[16rem] lg:text-[clamp(10rem,15vw,15rem)]"
           style={{ backgroundImage: "url(/photos/about/about-hero-crawler-sunset.webp)" }}
         >
           {YEARS}
@@ -122,10 +122,10 @@ export default function FamilyBento() {
       </div>
 
       {/* B — cranes */}
-      <div className={`${tile} flex flex-col justify-between bg-black p-7 text-white`}>
+      <div className={`${tile} flex flex-col justify-between bg-black p-6 text-white`}>
         <p className="font-body text-xs font-bold tracking-[0.18em] text-white/50 uppercase">The fleet</p>
         <div>
-          <p className="font-display text-6xl leading-none sm:text-7xl">
+          <p className="font-display text-5xl leading-none sm:text-6xl">
             <CountUp to={700} suffix="+" />
           </p>
           <p className="mt-2 font-body text-sm text-white/70">Cranes today, from just one in {FOUNDED}.</p>
@@ -150,10 +150,10 @@ export default function FamilyBento() {
       </div>
 
       {/* C — people */}
-      <div className={`${tile} flex flex-col justify-between bg-white p-7`}>
+      <div className={`${tile} flex flex-col justify-between bg-white p-6`}>
         <p className="font-body text-xs font-bold tracking-[0.18em] text-black/50 uppercase">Our people</p>
         <div>
-          <p className="font-display text-6xl leading-none text-black sm:text-7xl">
+          <p className="font-display text-5xl leading-none text-black sm:text-6xl">
             <CountUp to={1750} suffix="+" />
           </p>
           <p className="mt-2 font-body text-sm text-black/60">Operators, riggers, engineers and crews.</p>
@@ -161,9 +161,9 @@ export default function FamilyBento() {
       </div>
 
       {/* F — origin */}
-      <div className={`${tile} flex flex-col justify-between bg-black p-7 text-white`}>
+      <div className={`${tile} flex flex-col justify-between bg-black p-6 text-white`}>
         <p className="font-body text-xs font-bold tracking-[0.18em] text-tnt-amber uppercase">Where it started</p>
-        <p className="mt-6 font-display text-3xl leading-[1.05] uppercase">
+        <p className="mt-4 font-display text-2xl leading-[1.05] uppercase">
           One 18-ton crane.
           <br />
           One city.
@@ -173,10 +173,10 @@ export default function FamilyBento() {
       </div>
 
       {/* E — customers */}
-      <div className={`${tile} flex flex-col justify-between bg-white p-7`}>
+      <div className={`${tile} flex flex-col justify-between bg-white p-6`}>
         <p className="font-body text-xs font-bold tracking-[0.18em] text-black/50 uppercase">Who we lift for</p>
         <div>
-          <p className="font-display text-6xl leading-none text-black sm:text-7xl">
+          <p className="font-display text-5xl leading-none text-black sm:text-6xl">
             <CountUp to={4000} suffix="+" />
           </p>
           <p className="mt-2 font-body text-sm text-black/60">Customers who trust the TNT family.</p>
@@ -186,7 +186,7 @@ export default function FamilyBento() {
       {/* CTA */}
       <Link
         href="/#quote"
-        className={`${tile} group flex flex-col justify-between bg-tnt-amber p-7 text-black transition-colors hover:bg-black hover:text-white focus-visible:bg-black focus-visible:text-white sm:col-span-2 sm:p-9`}
+        className={`${tile} group flex flex-col justify-between bg-tnt-amber p-6 text-black transition-colors hover:bg-black hover:text-white focus-visible:bg-black focus-visible:text-white sm:col-span-2 sm:p-7`}
       >
         <p className="font-body text-xs font-bold tracking-[0.18em] uppercase opacity-70">Work with us</p>
         <div className="mt-6 flex items-end justify-between gap-6">
@@ -208,7 +208,7 @@ export default function FamilyBento() {
       </Link>
 
       {/* Logo marquee */}
-      <div className={`${tile} group bg-white py-7 sm:col-span-2 lg:col-span-4`}>
+      <div className={`${tile} group bg-white py-6 sm:col-span-2 lg:col-span-4`}>
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 px-7 sm:px-9">
           <p className="font-body text-xs font-bold tracking-[0.18em] text-black/50 uppercase">
             The TNT family

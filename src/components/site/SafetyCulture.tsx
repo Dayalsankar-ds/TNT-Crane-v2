@@ -79,7 +79,7 @@
 import Button from "./Button";
 
 const POINTS: { icon: string; label: [string, string] }[] = [
-  { icon: "/icons/icare-incident-free.svg", label: ["Incident &", "Injury-Free"] },
+  { icon: "/icons/icare-incident-free.svg", label: ["Incident", "Prevention"] },
   { icon: "/icons/icare-training.svg", label: ["Training &", "Certification"] },
   { icon: "/icons/icare-improvement.svg", label: ["Continuous", "Improvement"] },
 ];
@@ -157,10 +157,10 @@ export default function SafetyCulture() {
       {/* ── COPY ─────────────────────────────────────────────────────── */}
       <div className="relative z-10 order-1 flex flex-col justify-between px-4 py-14 sm:px-6 lg:h-full lg:w-[44%] lg:py-[clamp(1rem,5vh,3.5rem)] lg:pr-6 lg:pl-[4.45vw]">
         <div>
-          <p className="font-display text-4xl leading-none text-black uppercase lg:text-[clamp(2rem,5.4vh,3rem)]">
-            iCare
+          <p className="font-display text-4xl leading-none text-black lg:text-[clamp(2rem,5.4vh,3rem)]">
+            iCARE
           </p>
-          <p className="mt-2 font-body text-sm text-black/60">Safety Culture</p>
+          <p className="mt-2 font-body text-sm text-black/60">Safety Program</p>
           <span aria-hidden="true" className="mt-3 block h-0.5 w-6 bg-tnt-amber" />
 
           <h2 className="mt-7 font-display text-5xl leading-[1.02] text-black uppercase sm:text-6xl lg:mt-[3.2vh] lg:text-[min(4vw,3.5rem,5.8vh)]">

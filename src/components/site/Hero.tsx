@@ -93,7 +93,10 @@
  * (2026-10-14, on request: "we no need to show the hero" when coming back
  * from another page): it skips playback and lands on the usual post-hero
  * view, #family under the bar. Only a plain visit (no hash) plays the
- * video.
+ * video — or a RELOAD, hash or not (2026-12-23, on request: "While
+ * reloading, that home screen animation video needs to play"). The Home link
+ * leaves /#top in the address, so reloading used to skip the video. A reload
+ * now drops the hash and plays from the top (takeHomeReload below).
  *
  * REDUCED MOTION: under `prefers-reduced-motion` neither path runs — the
  * hero rests on its first frame and nothing auto-scrolls. Because the video
@@ -298,6 +301,17 @@ function scrollToFamilyStrip(onComplete: () => void) {
   }
 }
 
+/** True once per page load: when that load was a reload of the homepage.
+ *  The browser's navigation entry stays "reload" for the document's whole
+ *  life, so later in-site visits (/contact → /#coverage) must not count. */
+let reloadChecked = false;
+function takeHomeReload() {
+  if (reloadChecked) return false;
+  reloadChecked = true;
+  const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+  return nav?.type === "reload" && new URL(nav.name).pathname === "/";
+}
+
 export default function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
@@ -348,6 +362,11 @@ export default function Hero() {
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
+    if (takeHomeReload() && window.location.hash) {
+      // Keep history.state: it holds the Next.js router's own data.
+      window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+      window.scrollTo(0, 0);
+    }
     if (window.location.hash && hashTarget()) {
       video.pause();
       finishedRef.current = true;
@@ -568,6 +587,32 @@ export default function Hero() {
           className="absolute inset-0 h-full w-full object-cover"
         />
       )}
+
+      {/* Positioning headline over the video (client review 2026-12-17:
+          "Beyond Cranes. Complete Solutions." — the client's first choice — with
+          the supporting line naming all five lines of business, so the site
+          reads as more than a crane company from the first frame). The
+          gradient keeps it legible whatever the footage is doing; the
+          footage itself is still the old crane-only cut until the calmer,
+          all-services replacement video is supplied. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"
+      />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 px-4 pb-[clamp(3rem,12vh,8rem)] sm:px-6 lg:px-[4.45vw]">
+        <h1 className="story-fade-up max-w-5xl font-display text-5xl leading-[0.98] text-white uppercase sm:text-7xl lg:text-[min(6.5vw,6.5rem,11vh)]">
+          Beyond Cranes.
+          <br />
+          <span className="text-tnt-amber">Complete Solutions.</span>
+        </h1>
+        <p
+          className="story-fade-up mt-5 max-w-3xl font-body text-base leading-relaxed text-white/90 sm:text-lg lg:text-xl"
+          style={{ animationDelay: "150ms" }}
+        >
+          Your single source partner for Lifting. Machinery Moving. Specialized
+          Rigging. Warehousing. Hauling.
+        </p>
+      </div>
     </section>
   );
 }

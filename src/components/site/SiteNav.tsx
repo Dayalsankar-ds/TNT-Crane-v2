@@ -41,18 +41,10 @@ import Link from "next/link";
 import Button from "./Button";
 import TopInfoBar from "./TopInfoBar";
 import { Icon } from "./primitives";
-import LocationSelect, { wasEscapeHandled } from "./LocationSelect";
+import { wasEscapeHandled } from "./LocationSelect";
 import { CHROME_H } from "./chrome";
 import Image from "next/image";
-import {
-  FAMILY_FILTERS,
-  NAV_GROUPS,
-  SERVICE_LOCATIONS,
-  activeGroup,
-  servicesPanelFor,
-  type LocationId,
-  type NavColumn,
-} from "./navigation";
+import { NAV_GROUPS, activeGroup, type NavColumn } from "./navigation";
 
 // Hover intent. OPEN is short enough to feel immediate on a deliberate hover
 // but long enough that sweeping the pointer across all four triggers doesn't
@@ -74,36 +66,20 @@ const CLOSE_MS = 180;
 const REVEAL_AT = CHROME_H;
 const HIDE_AT = CHROME_H + 140;
 
+/** Off-site destinations (Careers → Paycom) open in a new tab. */
+const externalProps = (href: string) =>
+  href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
+
 export default function SiteNav() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const [mobileSection, setMobileSection] = useState<string | null>(null);
-  const [locationPickerOpen, setLocationPickerOpen] = useState(false);
   // Used to be conditional on a "Nav 1/2" toggle (Nav version 1 dropped the
   // About group entirely, for design comparison) — removed project-wide
   // 2026-09-29, on request ("we are going with Nav Version 2"), so this is
   // just NAV_GROUPS directly now, unconditionally.
   const visibleNavGroups = NAV_GROUPS;
-  // Which region the Services panel is filtered to. Held here rather than in
-  // the panel so the choice survives closing and reopening the menu — someone
-  // who told us they're in the Gulf Coast shouldn't have to say it twice.
-  const [location, setLocation] = useState<LocationId>("all");
-  // Which operating companies the logo row has toggled on. Multi-select —
-  // empty means "all companies", not "none". Held here for the same reason.
-  const [brands, setBrands] = useState<string[]>([]);
-  // Toggling a company off also drops a picked city that belonged to it, so
-  // the panel never shows a city from a company the row says is excluded.
-  const toggleBrand = (brand: string) => {
-    const next = brands.includes(brand)
-      ? brands.filter((b) => b !== brand)
-      : [...brands, brand];
-    setBrands(next);
-    const city = SERVICE_LOCATIONS.find((l) => l.id === location);
-    if (next.length && city?.company && !next.includes(city.brand)) {
-      setLocation("all");
-    }
-  };
   // Inner routes have no hero, so start visible; the homepage starts hidden and
   // is revealed by the scroll loop below. Seeded from the initial pathname so
   // there's no first-paint flash on a direct load of an inner route.
@@ -356,6 +332,7 @@ export default function SiteNav() {
                     aria-expanded={hasPanel ? isOpen : undefined}
                     aria-haspopup={hasPanel ? "true" : undefined}
                     aria-current={isCurrent ? "page" : undefined}
+                    {...externalProps(g.href)}
                     onClick={() => setOpenGroup(null)}
                     onFocus={
                       hasPanel ? () => setOpenGroup(g.label) : undefined
@@ -467,20 +444,14 @@ export default function SiteNav() {
             // asserted below: a group with columns always authors one.
             (g) => g.label === shownGroup && g.columns.length > 0,
           ).map((g) => {
-            // Services is the one group whose answer depends on where you are.
-            // Everything else is national and renders as authored.
-            const localized = g.label === "Services";
-            const { columns, feature } = localized
-              ? servicesPanelFor(location, brands)
-              : { columns: g.columns, feature: g.feature! };
-            // Remounting on the location key replays the swap animation. A
-            // transition would be the obvious choice, but transitions inside
-            // this backdrop-filtered header freeze mid-flight under the scroll
-            // rAF loops (see the note at the top); a keyframe animation always
-            // lands on its final state even when frames are dropped.
-            const swapKey = localized
-              ? `${location}|${brands.join(",")}`
-              : "static";
+            // Every group renders as authored. The Services panel's location
+            // picker and company-logo filter (and the per-company "Where TNT
+            // started" cards they swapped in) were removed 2026-12-21 per the
+            // client review of 2026-12-17: the purpose wasn't clear and the
+            // pieces didn't line up. Locations is now its own top-level item.
+            const columns = g.columns;
+            const feature = g.feature!;
+            const swapKey = "static";
 
             return (
               <div
@@ -496,35 +467,7 @@ export default function SiteNav() {
                     inner padding 8/10→6/8 hand ~128px to the grid. The panel's
                     own `max-w-7xl` and `py-12` are deliberately untouched. */}
                 <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-                  {localized && (
-                    <FamilyFilters
-                      selected={brands}
-                      onToggle={toggleBrand}
-                      onClear={() => {
-                        setBrands([]);
-                        setLocation("all");
-                      }}
-                    />
-                  )}
                   <div className="flex justify-center gap-6">
-                  {/* Location picker leads the panel from a rail of its own.
-                      It's a filter, and a filter belongs upstream of what it
-                      filters — left of the columns, read before them. */}
-                  {localized && (
-                    <div className="w-[12.5rem] shrink-0 border-r border-black/10 pr-6">
-                      <LocationSelect
-                        value={location}
-                        brands={brands}
-                        onChange={(next) => {
-                          setLocation(next);
-                          setLocationPickerOpen(true);
-                        }}
-                        open={locationPickerOpen}
-                        onOpenChange={setLocationPickerOpen}
-                      />
-                    </div>
-                  )}
-
                   <div
                     key={swapKey}
                     className={`nav-swap grid gap-x-8 gap-y-8 ${
@@ -576,14 +519,6 @@ export default function SiteNav() {
                   </div>
                 </div>
 
-                {/* Screen readers get told the list changed; the visual swap
-                    alone is silent to anyone not looking at it. */}
-                {localized && (
-                  <p aria-live="polite" className="sr-only">
-                    Showing services for{" "}
-                    {SERVICE_LOCATIONS.find((l) => l.id === location)?.label}.
-                  </p>
-                )}
               </div>
             );
           })}
@@ -606,10 +541,7 @@ export default function SiteNav() {
         <ul className="flex flex-col gap-1 px-4 pt-2 pb-6">
           {visibleNavGroups.map((g) => {
             const expanded = mobileSection === g.label;
-            const localized = g.label === "Services";
-            const cols = localized
-              ? servicesPanelFor(location, brands).columns
-              : g.columns;
+            const cols = g.columns;
             // Same three shapes as the desktop bar: accordion, plain link, or
             // inert label. The accordion toggle only renders when there is
             // something under it to reveal.
@@ -628,6 +560,7 @@ export default function SiteNav() {
                     <Link
                       href={g.href}
                       onClick={() => setMobileOpen(false)}
+                      {...externalProps(g.href)}
                       aria-current={current === g.label ? "page" : undefined}
                       className={`flex-1 rounded-md px-3 py-3.5 font-display text-base tracking-wide uppercase ${
                         current === g.label ? "text-tnt-amber" : "text-black"
@@ -666,39 +599,6 @@ export default function SiteNav() {
 
                 {expanded && (
                   <div className="pb-3">
-                    {/* Real <select> on touch: the OS picker is better than
-                        anything reimplemented, and it's keyboard-complete for
-                        free. The desktop panel uses the custom listbox because
-                        it shows the region's operating brand on a second line,
-                        which a native option can't. */}
-                    {localized && (
-                      <div className="mt-2 px-3">
-                        <label
-                          htmlFor="mobile-location"
-                          className="font-body text-[11px] tracking-[0.14em] text-black/45 uppercase"
-                        >
-                          Choose Location
-                        </label>
-                        <select
-                          id="mobile-location"
-                          value={location}
-                          onChange={(e) =>
-                            setLocation(e.target.value as LocationId)
-                          }
-                          className="mt-2 w-full rounded-md border border-black/15 bg-black/5 px-3 py-2.5 font-body text-sm font-semibold text-black focus-visible:ring-2 focus-visible:ring-tnt-amber focus-visible:outline-none"
-                        >
-                          {SERVICE_LOCATIONS.map((loc) => (
-                            <option
-                              key={loc.id}
-                              value={loc.id}
-                              className="bg-white text-black"
-                            >
-                              {loc.label} — {loc.brand}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                    )}
                     {cols.map((col) => (
                       <div key={col.no} className="mt-2">
                         <p className="px-3 font-body text-[11px] tracking-[0.14em] text-tnt-amber uppercase">
@@ -764,86 +664,6 @@ export default function SiteNav() {
   );
 }
 
-
-/**
- * The company logo row atop the Services panel. Multi-select: each logo is an
- * independent toggle (aria-pressed), so a visitor can ask for "RMS and
- * Southway" at once. "All" is the reset — it is pressed exactly when nothing
- * else is, since no filter and every company mean the same thing.
- */
-function FamilyFilters({
-  selected,
-  onToggle,
-  onClear,
-}: {
-  selected: string[];
-  onToggle: (brand: string) => void;
-  onClear: () => void;
-}) {
-  const none = selected.length === 0;
-  return (
-    <div className="mb-8 flex justify-center border-b border-black/10 pb-6">
-      <ul
-        aria-label="Filter services by company (select any number)"
-        className="flex w-full max-w-3xl flex-wrap items-center justify-center gap-3"
-      >
-        <li>
-          <button
-            type="button"
-            onClick={onClear}
-            aria-pressed={none}
-            className={`flex h-12 min-w-20 items-center justify-center rounded-sm border px-3 font-body text-[10px] tracking-[0.08em] uppercase transition-colors ${
-              none
-                ? "border-tnt-amber bg-tnt-amber text-black"
-                : "border-black/15 text-black/65 hover:border-tnt-amber/60 hover:text-tnt-amber"
-            }`}
-          >
-            All
-          </button>
-        </li>
-        {FAMILY_FILTERS.map((company) => {
-          const isOn = selected.includes(company.brand);
-          return (
-            <li key={company.brand}>
-              <button
-                type="button"
-                onClick={() => onToggle(company.brand)}
-                aria-label={`Filter services by ${company.brand}`}
-                aria-pressed={isOn}
-                className={`relative block h-12 w-28 rounded-sm border p-1 transition-colors ${
-                  isOn
-                    ? "border-tnt-amber ring-1 ring-tnt-amber"
-                    : "border-transparent hover:border-black/20"
-                }`}
-              >
-                <Image
-                  src={company.logo}
-                  alt={company.brand}
-                  fill
-                  sizes="84px"
-                  unoptimized
-                  className="object-contain"
-                />
-                {/* A check, not just the ring, so "on" survives a glance at a
-                    row where several logos are lit at once. */}
-                {isOn && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-tnt-amber text-black"
-                  >
-                    <svg viewBox="0 0 12 12" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
-                      <path d="m2.5 6.5 2.5 2.5 4.5-5" />
-                    </svg>
-                  </span>
-                )}
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
-  );
-}
 
 /**
  * One link column inside a mega panel.

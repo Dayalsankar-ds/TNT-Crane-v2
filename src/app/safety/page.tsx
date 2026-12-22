@@ -10,7 +10,6 @@ import { STORIES, SOURCES, formatDate } from "@/components/news/newsData";
 import {
   HERO_FACTS,
   ICARE_PRINCIPLES,
-  IIF_COMMITMENTS,
   LIFT_STEPS,
   MEMBERSHIPS,
   RECOGNITION,
@@ -28,15 +27,13 @@ import {
  *
  *   01 Hero              full-height photo faded into white + side words
  *                        + fact strip (EquipmentGuide's category strip)
- *   02 Incident & Injury sticky heading, commitments as a numbered list
- *      Free
- *   03 iCare culture     diagonal light panels over a photo
+ *   02 iCARE culture     diagonal light panels over a photo
  *                        (EquipmentGuide / SafetyCulture)
- *   04 Training          tall parallax photo beside the two regions
- *   05 Lift safety       slanted photo frame + numbered rows (CoreServices)
- *   06 Standards         three panels, big award year (Hero stat style)
- *   07 Insights          LatestNews card style
- *   08 Request a Quote   the home page's own section
+ *   03 Training          tall parallax photo beside the two regions
+ *   04 Lift safety       slanted photo frame + numbered rows (CoreServices)
+ *   05 Standards         three panels, big award year (Hero stat style)
+ *   06 Insights          LatestNews card style
+ *   07 Request a Quote   the home page's own section
  *
  * LIGHT THEME ONLY (2026-11-19, on request — "I want only light theme"):
  * no dark bands. Sections alternate white / tnt-gray, ending white before
@@ -48,7 +45,7 @@ import {
 export const metadata: Metadata = {
   title: "Safety | TNT Crane & Rigging",
   description:
-    "Incident & Injury Free, the iCare safety culture, operator certification and the lift-safety process used across the TNT family of companies.",
+    "The iCARE safety program, operator certification and the lift-safety process used across the TNT family of companies.",
   alternates: { canonical: "/safety" },
 };
 
@@ -133,7 +130,7 @@ export default function SafetyPage() {
               arrives on site — by trained, certified crews who treat every incident as preventable.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
-              <ScrollButton targetId="incident-injury-free">Our Commitment</ScrollButton>
+              <ScrollButton targetId="icare">Our iCARE Program</ScrollButton>
               <Button href="/contact#contact-form" variant="secondary">
                 Talk to Our Team
               </Button>
@@ -148,50 +145,14 @@ export default function SafetyPage() {
               key={f.label}
               className={`flex flex-col gap-1 px-4 py-5 sm:px-6 lg:px-[2.2vw] lg:py-6 ${i > 0 ? "lg:border-l" : ""} ${i % 2 === 1 ? "border-l" : ""} ${i > 1 ? "border-t lg:border-t-0" : ""} border-black/10 first:lg:pl-[4.45vw]`}
             >
-              <span className="font-display text-3xl leading-none text-black uppercase sm:text-4xl">{f.value}</span>
+              <span className="font-display text-3xl leading-none text-black sm:text-4xl">{f.value}</span>
               <span className="font-body text-sm leading-snug text-tnt-body">{f.label}</span>
             </li>
           ))}
         </ul>
       </section>
 
-      {/* 02 — INCIDENT & INJURY FREE: sticky heading + numbered list. */}
-      <section
-        id="incident-injury-free"
-        aria-labelledby="iif-heading"
-        className="relative scroll-mt-32 overflow-hidden bg-tnt-gray text-black"
-      >
-        <div className="relative grid gap-14 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20 lg:px-[4.45vw]">
-          <Reveal className="lg:sticky lg:top-[calc(var(--chrome-h)+2.5rem)] lg:self-start">
-            <Kicker>Incident &amp; Injury Free</Kicker>
-            <h2 className={`${H2} text-black`}>
-              <span id="iif-heading">
-                Committed to
-                <br />
-                the elimination
-                <br />
-                <span className="text-tnt-amber">of workplace injuries.</span>
-              </span>
-            </h2>
-            <p className="mt-8 max-w-md font-body text-lg leading-relaxed text-tnt-body">
-              The commitment every company in the TNT family shares — six statements our crews hold
-              themselves to on every job.
-            </p>
-          </Reveal>
-          <ol className="divide-y divide-black/10 border-y border-black/10">
-            {IIF_COMMITMENTS.map((text, i) => (
-              <li key={i}>
-                <Reveal delay={i * 60} className="group flex items-start gap-5 py-7">
-                  <span aria-hidden="true" className="mt-3.5 block h-0.5 w-5 shrink-0 bg-tnt-amber transition-[width] group-hover:w-8" />
-                  <p className="font-body text-lg leading-relaxed text-black/75 sm:text-xl">{text}</p>
-                </Reveal>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* 03 — iCARE: diagonal light panels over a photo (home pattern). */}
+      {/* 02 — iCARE: diagonal light panels over a photo (home pattern). */}
       <section
         id="icare"
         aria-labelledby="icare-heading"
@@ -230,8 +191,8 @@ export default function SafetyPage() {
             <div className="flex items-center gap-5">
               <Image src="/brand/icare-badge.png" alt="TNT iCARE safety program badge" width={976} height={1170} sizes="4rem" className="h-auto w-14" />
               <div>
-                <p className="font-display text-4xl leading-none text-black uppercase">iCare</p>
-                <p className="mt-1 font-body text-sm text-black/60">Safety Culture</p>
+                <p className="font-display text-4xl leading-none text-black">iCARE</p>
+                <p className="mt-1 font-body text-sm text-black/60">Safety Program</p>
               </div>
             </div>
             <h2 className={`${H2} mt-8 max-w-xl text-black`}>
@@ -242,7 +203,7 @@ export default function SafetyPage() {
               </span>
             </h2>
             <p className="mt-6 max-w-lg font-body text-lg leading-relaxed text-tnt-body">
-              iCare runs through every level of the company — the everyday habit behind the
+              iCARE runs through every level of the company — the everyday habit behind the
               commitment.
             </p>
           </Reveal>
@@ -263,16 +224,18 @@ export default function SafetyPage() {
         </div>
       </section>
 
-      {/* 04 — TRAINING: tall parallax photo beside the two regions. */}
+      {/* COMPACT (2026-12-22, on request — cards site-wide looked too big):
+          photo and panel sizes from here down were reduced. */}
+      {/* 03 — TRAINING: tall parallax photo beside the two regions. */}
       <section id="training" aria-labelledby="training-heading" className="scroll-mt-32 bg-tnt-gray">
-        <div className="grid gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-stretch lg:gap-16 lg:px-[4.45vw]">
+        <div className="grid gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-16 lg:px-[4.45vw]">
           <ParallaxFrame
             id="/photos/fleet/crawler-crane.jpg"
             alt="A TNT crawler crane with its boom raised on a job site"
-            className="relative aspect-[4/5] overflow-hidden rounded-2xl lg:aspect-auto lg:min-h-[40rem]"
+            className="relative aspect-[4/5] overflow-hidden rounded-2xl sm:aspect-[16/10] lg:aspect-auto lg:h-[34rem]"
           >
-            <div className="absolute inset-x-4 bottom-4 rounded-xl bg-white p-6 sm:inset-x-6 sm:bottom-6 sm:p-8">
-              <p className="font-display text-4xl leading-[1.02] text-black uppercase sm:text-5xl">
+            <div className="absolute inset-x-4 bottom-4 rounded-xl bg-white p-5 sm:inset-x-5 sm:bottom-5 sm:p-6">
+              <p className="font-display text-3xl leading-[1.02] text-black uppercase sm:text-4xl">
                 Certified
                 <br />
                 <span className="text-tnt-amber">operators only.</span>
@@ -298,21 +261,21 @@ export default function SafetyPage() {
                 qualify through different programs.
               </p>
             </Reveal>
-            <div className="mt-12 space-y-10">
+            <div className="mt-8 space-y-7">
               {TRAINING.map((t, i) => (
-                <Reveal key={t.region} delay={i * 100} className="border-t border-black/10 pt-8">
+                <Reveal key={t.region} delay={i * 100} className="border-t border-black/10 pt-6">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-                    <h3 className="font-display text-4xl text-black uppercase">{t.region}</h3>
+                    <h3 className="font-display text-3xl text-black uppercase">{t.region}</h3>
                     <p className="font-body text-xs font-semibold tracking-[0.12em] text-tnt-meta uppercase">{t.companies}</p>
                   </div>
-                  <ul className="mt-5 flex flex-wrap gap-2">
+                  <ul className="mt-4 flex flex-wrap gap-2">
                     {t.badges.map((b) => (
                       <li key={b} className="rounded-full border border-tnt-amber px-3.5 py-1.5 font-body text-xs font-semibold tracking-[0.06em] text-black uppercase">
                         {b}
                       </li>
                     ))}
                   </ul>
-                  <ul className="mt-5 space-y-2.5">
+                  <ul className="mt-4 space-y-1.5">
                     {t.points.map((p) => (
                       <li key={p} className="flex items-start gap-3 font-body text-base leading-relaxed text-black/75">
                         <span aria-hidden="true" className="mt-2.5 h-0.5 w-4 shrink-0 bg-tnt-amber" />
@@ -327,7 +290,7 @@ export default function SafetyPage() {
         </div>
       </section>
 
-      {/* 05 — LIFT SAFETY: CoreServices' slanted photo + numbered rows. */}
+      {/* 04 — LIFT SAFETY: CoreServices' slanted photo + numbered rows. */}
       <section id="lift-safety" aria-labelledby="lift-heading" className="scroll-mt-32 bg-white">
         <div className="grid gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16 lg:px-[4.45vw]">
           <div className="lg:sticky lg:top-[calc(var(--chrome-h)+2.5rem)] lg:self-start">
@@ -345,7 +308,7 @@ export default function SafetyPage() {
                 moment the load leaves the ground.
               </p>
             </Reveal>
-            <div className="relative mt-10 aspect-[16/10] bg-black/20" style={{ clipPath: SLANT }}>
+            <div className="relative mt-8 aspect-[16/10] bg-black/20 sm:aspect-[2/1]" style={{ clipPath: SLANT }}>
               <div className="absolute inset-px overflow-hidden" style={{ clipPath: SLANT }}>
                 <Image
                   src="/photos/cases/tnt-098-wind-farm-turbine-erection.jpg"
@@ -361,10 +324,10 @@ export default function SafetyPage() {
           <ol className="border-t border-black/10">
             {LIFT_STEPS.map((step, i) => (
               <li key={step.title} className="border-b border-black/10">
-                <Reveal delay={i * 60} className="group py-7">
+                <Reveal delay={i * 60} className="group py-5">
                   <div>
                     <span aria-hidden="true" className="block h-0.5 w-5 bg-tnt-amber" />
-                    <h3 className="mt-2 font-display text-2xl text-black uppercase transition-colors group-hover:text-tnt-amber sm:text-3xl">
+                    <h3 className="mt-2 font-display text-2xl text-black uppercase transition-colors group-hover:text-tnt-amber">
                       {step.title}
                     </h3>
                     <p className="mt-1.5 max-w-lg font-body text-base leading-relaxed text-tnt-body">{step.body}</p>
@@ -376,7 +339,7 @@ export default function SafetyPage() {
         </div>
       </section>
 
-      {/* 06 — STANDARDS, MEMBERSHIPS & RECOGNITION: three panels. Memberships
+      {/* 05 — STANDARDS, MEMBERSHIPS & RECOGNITION: three panels. Memberships
           are named chips — no member logo artwork is in the project. */}
       <section id="standards" aria-labelledby="standards-heading" className="scroll-mt-32 bg-tnt-gray text-black">
         <div className="px-4 py-20 sm:px-6 sm:py-28 lg:px-[4.45vw]">
@@ -398,23 +361,23 @@ export default function SafetyPage() {
           </Reveal>
 
           <div className="mt-16 grid gap-5 lg:gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)_minmax(0,1fr)]">
-            <div className="rounded-2xl bg-white p-8 lg:p-10">
+            <div className="rounded-2xl bg-white p-6 lg:p-7">
               <p className="font-body text-xs font-semibold tracking-[0.14em] text-tnt-meta uppercase">Standards we follow</p>
-              <ul className="mt-6 space-y-6">
+              <ul className="mt-5 space-y-4">
                 {STANDARDS.map((s) => (
                   <li key={s.name}>
-                    <p className="font-display text-3xl leading-none text-black uppercase">{s.name}</p>
+                    <p className="font-display text-2xl leading-none text-black uppercase">{s.name}</p>
                     <p className="mt-2 font-body text-sm leading-relaxed text-tnt-body">{s.detail}</p>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="rounded-2xl bg-white p-8 lg:p-10">
+            <div className="rounded-2xl bg-white p-6 lg:p-7">
               <p className="font-body text-xs font-semibold tracking-[0.14em] text-tnt-meta uppercase">Safety memberships</p>
-              <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+              <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
                 {MEMBERSHIPS.map((m) => (
-                  <li key={m.name} className="rounded-xl border border-black/10 bg-tnt-gray/60 px-4 py-3.5 transition-colors hover:border-tnt-amber">
+                  <li key={m.name} className="rounded-xl border border-black/10 bg-tnt-gray/60 px-4 py-2.5 transition-colors hover:border-tnt-amber">
                     <p className="font-body text-base font-semibold leading-snug text-black">{m.name}</p>
                     <p className="mt-1 font-body text-xs tracking-[0.06em] text-tnt-meta uppercase">{m.detail}</p>
                   </li>
@@ -422,17 +385,17 @@ export default function SafetyPage() {
               </ul>
             </div>
 
-            <div className="flex flex-col rounded-2xl bg-tnt-amber p-8 text-black lg:p-10">
+            <div className="flex flex-col rounded-2xl bg-tnt-amber p-6 text-black lg:p-7">
               <Icon name="trophy" className="h-10 w-10" strokeWidth={1.5} />
-              <p className="mt-6 font-display text-8xl leading-none">{RECOGNITION.year}</p>
-              <h3 className="mt-4 font-display text-3xl uppercase">{RECOGNITION.title}</h3>
+              <p className="mt-4 font-display text-6xl leading-none">{RECOGNITION.year}</p>
+              <h3 className="mt-3 font-display text-2xl uppercase">{RECOGNITION.title}</h3>
               <p className="mt-1 font-body text-sm font-semibold tracking-[0.08em] uppercase">{RECOGNITION.company}</p>
               <p className="mt-4 flex-1 font-body text-base leading-relaxed text-black/75">{RECOGNITION.body}</p>
               <a
                 href={RECOGNITION.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-8 inline-flex items-center gap-2 self-start rounded-md bg-white px-5 py-3 font-body text-sm font-semibold tracking-wide text-black uppercase transition-colors hover:bg-black hover:text-white"
+                className="mt-5 inline-flex items-center gap-2 self-start rounded-md bg-white px-5 py-3 font-body text-sm font-semibold tracking-wide text-black uppercase transition-colors hover:bg-black hover:text-white"
               >
                 Read the announcement
                 <Icon name="arrow" className="h-3.5 w-3.5" strokeWidth={2.5} />
@@ -442,7 +405,7 @@ export default function SafetyPage() {
         </div>
       </section>
 
-      {/* 07 — SAFETY INSIGHTS: LatestNews card style, newest "Crane Safety"
+      {/* 06 — SAFETY INSIGHTS: LatestNews card style, newest "Crane Safety"
           stories from the family sites (newsroom data). */}
       <section id="insights" aria-labelledby="insights-heading" className="scroll-mt-32 bg-white">
         <div className="px-4 py-20 sm:px-6 sm:py-28 lg:px-[4.45vw]">
@@ -467,7 +430,7 @@ export default function SafetyPage() {
               <li key={s.id}>
                 <Reveal delay={i * 80} className="h-full">
                   <a href={s.url} target="_blank" rel="noopener noreferrer" className="group flex h-full flex-col">
-                    <div className="relative aspect-[379/200] overflow-hidden rounded-lg bg-black/5">
+                    <div className="relative aspect-[379/200] overflow-hidden sm:aspect-[5/2] rounded-lg bg-black/5">
                       <Image
                         src={s.photo}
                         alt={s.alt}
@@ -499,7 +462,7 @@ export default function SafetyPage() {
         </div>
       </section>
 
-      {/* 08 — REQUEST A QUOTE (home page's own section) */}
+      {/* 07 — REQUEST A QUOTE (home page's own section) */}
       <RequestQuote />
     </>
   );
