@@ -11,8 +11,11 @@
  *
  * Every fact comes from the existing sources, nothing new is claimed:
  *   - description, crane types, rental options, scope → servicesPageData.ts
- *   - who offers it, per company, with notes          → services.ts
- *   - wind / tower / rail crane work and providers     → servicesPageData.ts
+ *   - wind / tower / rail crane work                   → servicesPageData.ts
+ *
+ * The per-company "Who offers it" table and company names on the specialty
+ * cards were removed (client call 2026-12-23: don't say which branch offers
+ * what).
  *
  * Server component apart from the ScrollButton island.
  */
@@ -21,14 +24,7 @@ import Image from "next/image";
 import Button from "@/components/site/Button";
 import { Icon, Kicker } from "@/components/site/primitives";
 import ScrollButton from "@/components/about/ScrollButton";
-import {
-  COMPANIES,
-  CONFIRM_FALLBACK,
-  availability,
-  serviceById,
-  serviceHref,
-} from "@/components/site/services";
-import StatusBadge from "./AvailabilityBadge";
+import { serviceById, serviceHref } from "@/components/site/services";
 import CraneTypeGrid from "./CraneTypeGrid";
 import { CRANE_TYPES, SERVICE_DETAILS, SPECIALIZED } from "./servicesPageData";
 
@@ -45,7 +41,7 @@ const RENTAL_OPTIONS = [
   },
   {
     title: "Bare crane rental, where available",
-    body: "The crane only, for your own qualified crew. JMS Crane & Rigging lists bare rental directly; confirm availability for other locations and crane types.",
+    body: "The crane only, for your own qualified crew. Request a quote and our team will confirm what’s available for your project.",
   },
 ];
 
@@ -144,88 +140,23 @@ export default function CraneRentalContent() {
         </div>
       </section>
 
-      {/* C — WHO OFFERS IT */}
-      <section aria-labelledby="crane-focus-companies" className="bg-white">
-        <div className="px-4 py-20 sm:px-6 sm:py-24 lg:px-[4.45vw]">
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-20">
-            <div>
-              <Kicker>TNT Family of Companies</Kicker>
-              <h2 className="mt-4 font-display text-5xl leading-[1.02] text-black uppercase sm:text-6xl">
-                <span id="crane-focus-companies">
-                  Crane rental
-                  <br />
-                  <span className="text-tnt-amber">across the family</span>
-                </span>
-              </h2>
-            </div>
-            <p className="font-body text-lg leading-relaxed text-tnt-body">
-              Who offers crane rental, and what each company lists. Where a company&rsquo;s own
-              services don&rsquo;t say, ask our team. {CONFIRM_FALLBACK}
-            </p>
-          </div>
-
-          <ul className="mt-12 divide-y divide-black/10 rounded-xl border border-black/10">
-            {COMPANIES.map((c) => {
-              const cell = availability(c.id, "crane-rental");
-              return (
-                <li
-                  key={c.id}
-                  className="grid gap-3 px-6 py-5 sm:px-8 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1.4fr)_auto] md:items-center md:gap-8"
-                >
-                  <div>
-                    <h3 className="font-display text-xl text-black uppercase">{c.name}</h3>
-                    <p className="mt-0.5 font-body text-[13px] text-black/50">
-                      {c.country === "CA" ? "Canada" : "United States"} · {c.territory}
-                    </p>
-                  </div>
-                  {/* Empty note keeps the md+ column; on phones it would only
-                      leave a gap, so it's hidden there. */}
-                  <p className={`font-body text-[14px] text-black/65 ${cell.note ? "" : "hidden md:block"}`}>
-                    {cell.note ?? " "}
-                  </p>
-                  <div className="flex flex-wrap items-center gap-3 md:justify-end">
-                    {cell.status === "unconfirmed" ? (
-                      <Button href="/contact?service=crane-rental#contact-form" variant="primary" className="shrink-0">
-                        Request a Quote<span className="sr-only"> from {c.short}</span>
-                      </Button>
-                    ) : (
-                      <StatusBadge status={cell.status} />
-                    )}
-                    <a
-                      href="/contact#regional-contacts"
-                      className="font-body text-[13px] font-semibold whitespace-nowrap text-tnt-amber hover:text-black focus-visible:ring-2 focus-visible:ring-tnt-amber focus-visible:outline-none"
-                    >
-                      Contact {c.short}
-                    </a>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </section>
-
       {/* D — SPECIALIZED CRANE WORK */}
       <section aria-labelledby="crane-focus-special" className="bg-tnt-gray">
         <div className="px-4 py-20 sm:px-6 sm:py-24 lg:px-[4.45vw]">
           <div className="max-w-2xl">
             <Kicker>Specialized Crane Work</Kicker>
             <h2 className="mt-4 font-display text-5xl leading-[1.02] text-black uppercase sm:text-6xl">
-              <span id="crane-focus-special">Regional <span className="text-tnt-amber">specialties</span></span>
+              <span id="crane-focus-special">Crane <span className="text-tnt-amber">specialties</span></span>
             </h2>
             <p className="mt-6 font-body text-lg leading-relaxed text-tnt-body">
-              Crane work offered by specific companies in the family, not at every location.
+              Crane work that calls for specialist equipment and crews. Tell us about your project and we’ll bring in the right team.
             </p>
           </div>
           <ul className="mt-12 grid gap-5 md:grid-cols-3">
             {CRANE_SPECIALTIES.map((c) => (
               <li key={c.id}>
                 <article className="flex h-full flex-col rounded-xl border border-black/10 bg-white p-5 transition-colors duration-300 hover:border-tnt-amber">
-                  <span className="inline-flex w-fit items-center gap-2 rounded-full border border-tnt-amber/50 bg-tnt-amber/10 px-3 py-1 font-body text-[11px] font-semibold text-black">
-                    <Icon name="pin" className="h-3.5 w-3.5 text-tnt-amber" />
-                    {c.provider}
-                  </span>
-                  <h3 className="mt-4 font-display text-xl text-black uppercase">{c.title}</h3>
+                  <h3 className="font-display text-xl text-black uppercase">{c.title}</h3>
                   <ul className="mt-2.5 flex-1 space-y-1">
                     {c.items.map((i) => (
                       <li key={i} className="flex items-start gap-2 font-body text-[14px] text-black/65">

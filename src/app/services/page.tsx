@@ -6,11 +6,11 @@ import RequestQuote from "@/components/site/RequestQuote";
 import ScrollButton from "@/components/about/ScrollButton";
 import HashScroll from "@/components/about/HashScroll";
 import TargetHighlight from "@/components/site/TargetHighlight";
-import RegionalAvailability from "@/components/services/RegionalAvailability";
 import CraneTypeGrid from "@/components/services/CraneTypeGrid";
 import HashRedirect from "@/components/services/HashRedirect";
-import { COMPANIES, SERVICES, availability, serviceById, serviceHref } from "@/components/site/services";
+import { COMPANIES, SERVICES, serviceById, serviceHref } from "@/components/site/services";
 import {
+  DATA_CENTERS,
   PROJECTS,
   SERVICE_DETAILS,
   SPECIALIZED,
@@ -31,7 +31,7 @@ import {
  *     write-ups are placeholder, so no names, numbers or outcomes appear.
  *
  * Server component. Client islands: hash handling, the hero scroll CTA, the
- * targeted-card outline and the regional availability tabs. Nav and footer
+ * targeted-card outline. Nav and footer
  * come from the root layout. Section rhythm follows /about — no two adjacent
  * bands alike, one dark band mid-page, gold close.
  *
@@ -40,6 +40,13 @@ import {
  * /services#crane-rental links redirect there (HashRedirect). The other five
  * still live only as cards here. A hash-switched "focus view" briefly did
  * this job on this page — replaced because search engines ignore fragments.
+ *
+ * NO BRANCH-LEVEL SERVICE DETAIL (client call 2026-12-23: don't "explicitly
+ * say what exact branch offers what"): the "Offered directly by" lines, the
+ * company pill on each specialized card and the Regional Availability tabs
+ * are gone. Every service card's button is Request a Quote; Crane Rental's
+ * title links to its own page. Data Centers has its own section above Core
+ * Services (same call).
  *
  * Quote CTAs go to /contact (the honest form — it says nothing is sent until
  * a backend exists) with ?service= preselecting the service.
@@ -76,11 +83,6 @@ const ENGINEERING_POINTS = [
   "Ground condition assessment",
   "Project-specific technical support",
 ];
-
-/** Companies that offer a service directly, by short name. */
-function directProviders(id: (typeof SERVICES)[number]["id"]) {
-  return COMPANIES.filter((c) => availability(c.id, id).status === "direct").map((c) => c.short);
-}
 
 function Chips({ items }: { items: string[] }) {
   return (
@@ -228,6 +230,48 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      {/* DATA CENTERS — its own section, above Core Services (client call
+          2026-12-23). ⚠ AWAITING CLIENT DETAILS: only the equipment names and
+          existing service copy are used; no specs have been supplied. The
+          photo is a real TNT machinery move, not a data center. */}
+      <section id="data-centers" aria-labelledby="data-centers-heading" className="scroll-mt-32 bg-black text-white">
+        <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <div className="px-4 py-16 sm:px-6 sm:py-20 lg:py-24 lg:pr-16 lg:pl-[4.45vw]">
+            <Kicker className="text-white!">Data Centers</Kicker>
+            <h2 className="mt-4 font-display text-5xl leading-[1.02] uppercase sm:text-6xl">
+              <span id="data-centers-heading">
+                Heavy equipment,
+                <br />
+                <span className="text-tnt-amber">placed with precision</span>
+              </span>
+            </h2>
+            <p className="mt-6 max-w-xl font-body text-lg leading-relaxed text-white/75">{DATA_CENTERS.description}</p>
+            <ul className="mt-8 grid max-w-xl gap-x-8 sm:grid-cols-2">
+              {DATA_CENTERS.items.map((item) => (
+                <li key={item} className="flex items-center gap-3 border-t border-white/15 py-3.5 font-body text-base">
+                  <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-tnt-amber" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8">
+              <Button href={DATA_CENTERS.quoteHref} variant="primary" onDark>
+                Request a Quote<span className="sr-only"> for a data center project</span>
+              </Button>
+            </div>
+          </div>
+          <div className="relative aspect-[16/10] lg:aspect-auto">
+            <Image
+              src={DATA_CENTERS.photo.src}
+              alt={DATA_CENTERS.photo.alt}
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+        </div>
+      </section>
+
       {/* 03 — CORE SERVICES */}
       <section id="core-services" aria-labelledby="core-heading" className="scroll-mt-32 bg-white">
         {/* Two columns from xl (2026-11-17, on request): A = the section
@@ -255,7 +299,6 @@ export default function ServicesPage() {
           <ol className="grid gap-6 lg:grid-cols-2">
             {SERVICES.map((s) => {
               const d = SERVICE_DETAILS[s.id];
-              const providers = directProviders(s.id);
               return (
                 <li key={s.id} id={s.id} className="svc-tile scroll-mt-32 rounded-xl">
                   <article
@@ -283,7 +326,16 @@ export default function ServicesPage() {
 
                     <div className="flex flex-1 flex-col p-5 sm:p-6">
                       <h3 id={`${s.id}-title`} className="font-display text-2xl text-black uppercase">
-                        {s.label}
+                        {s.page ? (
+                          <a
+                            href={s.page}
+                            className="transition-colors hover:text-tnt-amber focus-visible:ring-2 focus-visible:ring-tnt-amber focus-visible:outline-none"
+                          >
+                            {s.label}
+                          </a>
+                        ) : (
+                          s.label
+                        )}
                       </h3>
                       <p className="mt-2 font-body text-[15px] leading-relaxed text-tnt-body">{d.description}</p>
 
@@ -307,31 +359,10 @@ export default function ServicesPage() {
                       )}
 
                       <div className="mt-auto pt-4">
-                        <div className="flex flex-col gap-4 border-t border-black/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
-                          {/* No "contact our team to confirm" fallback (client
-                              review 2026-12-17): with no direct provider the
-                              line is left out and the Request a Quote button
-                              beside it carries the ask. */}
-                          {providers.length ? (
-                            <p className="font-body text-[13px] text-black/60">
-                              <span className="font-semibold text-black">Offered directly by: </span>
-                              {providers.join(" · ")}
-                            </p>
-                          ) : (
-                            <span aria-hidden="true" />
-                          )}
-                          {/* A service with its own page sends people there
-                              (the page carries the quote form); the rest go
-                              straight to /contact with the service set. */}
-                          {s.page ? (
-                            <Button href={s.page} variant="primary" className="shrink-0">
-                              Explore {s.label}
-                            </Button>
-                          ) : (
-                            <Button href={`/contact?service=${s.id}#contact-form`} variant="primary" className="shrink-0">
-                              Request a Quote<span className="sr-only"> for {s.label}</span>
-                            </Button>
-                          )}
+                        <div className="border-t border-black/10 pt-4">
+                          <Button href={`/contact?service=${s.id}#contact-form`} variant="primary">
+                            Request a Quote<span className="sr-only"> for {s.label}</span>
+                          </Button>
                         </div>
                       </div>
                     </div>
@@ -358,26 +389,21 @@ export default function ServicesPage() {
               </h2>
             </div>
             <p className="font-body text-lg leading-relaxed text-tnt-body">
-              Regional and industry-specific capabilities within the TNT family. Each one is offered
-              by the company named on it, not across every location.
+              Industry-specific capabilities from across the TNT family. Tell us about your project
+              and we&rsquo;ll bring in the right team.
             </p>
           </div>
 
-          {/* Seven cards in even rows: 2 / 3 / 2 on desktop, last one full
-              width on tablets, so no row ends in a gap. */}
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
-            {SPECIALIZED.map((c, i) => (
+          {/* Six cards: three across on desktop, two on tablets. */}
+          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {SPECIALIZED.map((c) => (
               <li
                 key={c.id}
                 id={c.id}
-                className={`scroll-mt-32 sm:last:col-span-2 ${i < 2 || i > 4 ? "lg:col-span-3 lg:last:col-span-3" : "lg:col-span-2"}`}
+                className="scroll-mt-32"
               >
                 <article className="flex h-full flex-col rounded-xl border border-black/10 bg-white p-5 transition-colors duration-300 hover:border-tnt-amber">
-                  <span className="inline-flex w-fit items-center gap-2 rounded-full border border-tnt-amber/50 bg-tnt-amber/10 px-3 py-1 font-body text-[11px] font-semibold text-black">
-                    <Icon name="pin" className="h-3.5 w-3.5 text-tnt-amber" />
-                    {c.provider}
-                  </span>
-                  <h3 className="mt-4 font-display text-xl text-black uppercase">{c.title}</h3>
+                  <h3 className="font-display text-xl text-black uppercase">{c.title}</h3>
                   <ul className="mt-2.5 flex-1 space-y-1">
                     {c.items.map((i) => (
                       <li key={i} className="flex items-start gap-2 font-body text-[14px] text-black/65">
@@ -454,38 +480,6 @@ export default function ServicesPage() {
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      {/* 07 — REGIONAL AVAILABILITY */}
-      <section id="availability" aria-labelledby="availability-heading" className="scroll-mt-32 bg-white">
-        <div className="px-4 py-20 sm:px-6 sm:py-28 lg:px-[4.45vw]">
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-20">
-            <div>
-              <Kicker>Regional Service Availability</Kicker>
-              <h2 className="mt-4 font-display text-5xl leading-[1.02] text-black uppercase sm:text-6xl">
-                <span id="availability-heading">
-                  Local expertise.
-                  <br />
-                  <span className="text-tnt-amber">Connected capabilities.</span>
-                </span>
-              </h2>
-            </div>
-            <div>
-              <p className="font-body text-lg leading-relaxed text-tnt-body">
-                TNT&rsquo;s regional network connects you with the right teams, equipment and services
-                for your project location. Choose a company to see what it offers.
-              </p>
-              <div className="mt-6">
-                <Button href="/#coverage" variant="link">
-                  Find a branch on the map
-                </Button>
-              </div>
-            </div>
-          </div>
-          <div className="mt-12">
-            <RegionalAvailability />
-          </div>
         </div>
       </section>
 

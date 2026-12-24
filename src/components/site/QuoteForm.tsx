@@ -14,6 +14,11 @@
  * postal code, a State/Province list, and the service, in the site-wide
  * order and pre-selected from ?service=, which the service CTAs already send.
  *
+ * MULTIPLE SERVICES (client call 2026-12-23): "Service needed" is now a set of
+ * checkboxes, at least one required; the picks are sent as one comma-separated
+ * `service` value. A native checkbox group has no "at least one" rule, so the
+ * first box carries the validity message.
+ *
  * ⚠ PENDING INTEGRATION: submitContact() has no destination yet. Until it
  * does, submitting says plainly that nothing was sent and offers the phone
  * line and a pre-filled email. This form used to show "Request received"
@@ -22,7 +27,7 @@
  * Field ids are prefixed with useId(), so the form can appear twice on a page.
  */
 
-import { useId, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import Button from "./Button";
 import { SERVICES, SERVICE_OPTIONS } from "./services";
 import { submitContact, type SubmitResult } from "@/components/contact/submitContact";
@@ -45,7 +50,7 @@ const EMAIL_FIELDS: [string, string][] = [
   ["company", "Company"],
   ["email", "Email"],
   ["phone", "Phone"],
-  ["service", "Service"],
+  ["service", "Services needed"],
   ["start", "Start date"],
   ["address", "Jobsite address"],
   ["city", "City"],
@@ -97,6 +102,42 @@ function Field({ id, label, optional, span = "sm:col-span-3", children }: {
   );
 }
 
+/** Pick one or more services. */
+function ServicePicker({ labelId, initial }: { labelId: string; initial: string }) {
+  const [picked, setPicked] = useState<string[]>(initial ? [initial] : []);
+  const first = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    first.current?.setCustomValidity(picked.length ? "" : "Select at least one service.");
+  }, [picked]);
+
+  return (
+    <div role="group" aria-labelledby={labelId} className="sm:col-span-6">
+      <p id={labelId} className={fLabel}>
+        Services needed <span className="font-normal text-black/60">(select all that apply)</span>
+      </p>
+      <div className="mt-2 grid gap-2 sm:grid-cols-2">
+        {SERVICE_OPTIONS.map((s, i) => (
+          <label
+            key={s}
+            className="flex cursor-pointer items-center gap-3 rounded-md border border-transparent bg-[#ececee] px-4 py-3 font-body text-[15px] text-black transition-colors hover:border-black/25 has-checked:border-tnt-amber has-checked:bg-tnt-amber/10 has-checked:font-semibold has-focus-visible:ring-2 has-focus-visible:ring-tnt-amber"
+          >
+            <input
+              ref={i === 0 ? first : undefined}
+              type="checkbox"
+              name="service"
+              value={s}
+              checked={picked.includes(s)}
+              onChange={(e) => setPicked((p) => (e.target.checked ? [...p, s] : p.filter((x) => x !== s)))}
+              className="h-4 w-4 shrink-0 accent-tnt-amber"
+            />
+            {s}
+          </label>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 type Status = "idle" | "submitting" | SubmitResult["status"];
 
 export default function QuoteForm() {
@@ -116,7 +157,7 @@ export default function QuoteForm() {
     const data: Record<string, string> = {};
     for (const [k, v] of new FormData(e.currentTarget)) {
       const text = v instanceof File ? v.name : v.trim(); // file name only
-      if (text) data[k] = text;
+      if (text) data[k] = data[k] ? `${data[k]}, ${text}` : text; // several services
     }
     let next: Status = "failed";
     try {
@@ -167,14 +208,9 @@ export default function QuoteForm() {
       </Group>
 
       <Group title="Your job">
-        <Field id={id("service")} label="Service needed">
-          {/* key: re-applies the default once the URL is readable on the client */}
-          <select key={initialService} id={id("service")} name="service" required defaultValue={initialService} className={fField}>
-            <option value="" disabled>Select a service</option>
-            {SERVICE_OPTIONS.map((s) => <option key={s}>{s}</option>)}
-          </select>
-        </Field>
-        <Field id={id("start")} label="Start date" optional>
+        {/* key: re-applies the default once the URL is readable on the client */}
+        <ServicePicker key={initialService} labelId={id("services")} initial={initialService} />
+        <Field id={id("start")} label="Start date" optional span="sm:col-span-6">
           <input id={id("start")} name="start" type="date" className={fField} />
         </Field>
         <Field id={id("address")} label="Jobsite address" optional span="sm:col-span-6">

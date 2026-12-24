@@ -6,8 +6,8 @@
  *
  * CONTENT RULES (from the brief, applied throughout):
  *   - No capacities, fleet counts, certifications, statistics or results.
- *   - Capability lists are GROUP-LEVEL — the page says so, and each card's
- *     "offered directly by" line comes from the availability table.
+ *   - Capability lists are GROUP-LEVEL. Never say which company or branch
+ *     offers a service (client call 2026-12-23): visitors request a quote.
  *   - Scope caveats ("where available", "selected facilities") stay in the
  *     copy wherever the brief flagged one.
  *   - Photos are the real TNT/RMS photography registered in photos.ts. No
@@ -121,8 +121,6 @@ export const SERVICE_DETAILS: Record<ServiceId, ServiceDetail> = {
       "SPMT Transportation",
       "Transport Planning",
     ],
-    scope:
-      "RMS Cranes and JMS Crane & Rigging offer heavy haul directly. Transport capabilities differ across the rest of the network.",
     photo: {
       src: "/photos/rigging/spmt-modular-transport.jpg",
       alt: "Self-propelled modular transporter carrying a large transformer",
@@ -161,10 +159,6 @@ export const SERVICE_DETAILS: Record<ServiceId, ServiceDetail> = {
       "Industrial Equipment Handling",
       "Crane and Rigging Support",
     ],
-    extra: {
-      label: "Storage locations",
-      items: ["Buda, TX (two sites)", "Houston, TX", "Dallas, TX", "Conyers, GA", "Henderson, CO"],
-    },
     scope: "Storage features differ by facility. Confirm current availability for your location.",
     photo: null,
   },
@@ -175,8 +169,6 @@ export const SERVICE_DETAILS: Record<ServiceId, ServiceDetail> = {
 export type Specialized = {
   id: string;
   title: string;
-  /** Who offers it — attribution the brief requires. */
-  provider: string;
   items: string[];
   /** Only routes/anchors that exist. Wind, rail and precast have no page
    *  yet, so they send the visitor to a person instead of a dead link. */
@@ -184,29 +176,39 @@ export type Specialized = {
   note?: string;
 };
 
-// Data centers first, then Machinery Moving (client review 2026-12-17).
-// ⚠ AWAITING CLIENT DETAILS: the equipment names and the three machinery-moving
-// sectors are the client's own words from that review. No capacities, specs
-// or descriptions have been supplied, so none are stated.
-export const SPECIALIZED: Specialized[] = [
-  {
-    id: "data-centers",
-    title: "Data Centers",
-    provider: "TNT-engineered equipment",
-    items: ["U-Lifter", "Data Lifter", "Data center equipment moving and placement"],
-    link: { href: "/contact?service=machinery-moving#contact-form", label: "Discuss a data center project" },
+/** Data Centers has its own section on /services (client call 2026-12-23).
+ *  ⚠ AWAITING CLIENT DETAILS: the equipment names are the client's own words.
+ *  No capacities, specs or descriptions have been supplied, so none appear. */
+export const DATA_CENTERS = {
+  description:
+    "Moving, positioning and placing data center equipment, with TNT-engineered lifting equipment and the crane, rigging, transport and lift planning teams to support it.",
+  items: [
+    "U-Lifter",
+    "Data Lifter",
+    "Equipment moving and placement",
+    "Crane rental and rigging",
+    "Heavy haul and transport",
+    "Lift planning and engineering",
+  ],
+  quoteHref: "/contact?service=machinery-moving#contact-form",
+  photo: {
+    src: "/photos/rigging/jack-and-slide.jpg",
+    alt: "Crew member checking a large piece of equipment on a jack-and-slide system",
   },
+};
+
+// Machinery Moving first (client review 2026-12-17); its three sectors are
+// the client's own words.
+export const SPECIALIZED: Specialized[] = [
   {
     id: "machinery-moving-sectors",
     title: "Machinery Moving",
-    provider: "TNT Crane & Rigging",
     items: ["Data centers", "Advanced manufacturing", "Standard manufacturing"],
     link: { href: "#machinery-moving", label: "See Machinery Moving" },
   },
   {
     id: "wind-energy",
     title: "Wind Energy",
-    provider: "RMS Cranes wind division · regional support elsewhere",
     items: [
       "Wind Turbine Component Lifting",
       "Rotor Assembly",
@@ -221,7 +223,6 @@ export const SPECIALIZED: Specialized[] = [
   {
     id: "tower-cranes",
     title: "Tower Cranes",
-    provider: "RMS Cranes",
     items: [
       "Self-Erecting Tower Cranes",
       "Flat-Top Tower Cranes",
@@ -234,14 +235,12 @@ export const SPECIALIZED: Specialized[] = [
   {
     id: "rail-crane-services",
     title: "Rail Crane Services",
-    provider: "Eagle West Crane & Rigging",
     items: ["Rail Infrastructure Lifting", "Road-and-Rail Crane Operations", "Railway Construction Support"],
     link: { href: "/contact", label: "Talk to our team" },
   },
   {
     id: "precast-concrete",
     title: "Precast Concrete",
-    provider: "Eagle West Crane & Rigging · Chilliwack, BC",
     items: ["Road Barriers", "OCTA-BLOC Products", "Parking Curbs", "Related Precast Products"],
     link: { href: "/contact", label: "Ask about precast products" },
     note: "A product and installation offering, not crane rental.",
@@ -249,7 +248,6 @@ export const SPECIALIZED: Specialized[] = [
   {
     id: "custom-fabrication",
     title: "Custom Fabrication",
-    provider: "JMS Crane & Rigging",
     items: ["Custom Equipment Design", "Special Fabrication", "Project-Specific Equipment Solutions"],
     link: { href: "#lift-planning-engineering", label: "See Lift Planning & Engineering" },
   },

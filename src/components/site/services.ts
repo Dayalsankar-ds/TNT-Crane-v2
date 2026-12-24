@@ -19,6 +19,9 @@
  * Storage off RMS. This table is keyed by OPERATING COMPANY, not region —
  * Eagle West and TNT Canada share Western Canada but not a service list.
  *
+ * INTERNAL ONLY since the 2026-12-23 client call: the site no longer says
+ * which company or branch offers what, so don't render this table.
+ *
  * Statuses:
  *   direct       — the company's own site advertises the service
  *   network      — sourced through another TNT company (stated as such)
@@ -220,6 +223,3 @@ export function confirmedServices(company: CompanyId): Service[] {
     return st === "direct" || st === "network";
   });
 }
-
-export const CONFIRM_FALLBACK =
-  "Request a quote and our team will confirm availability for your project location.";

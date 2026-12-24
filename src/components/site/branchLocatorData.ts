@@ -13,7 +13,6 @@
  */
 
 import { slugify, LOCATION_DETAILS } from "./navigation";
-import { companyByName, confirmedServices } from "./services";
 import { contactFor, telHref, type ContactLine } from "./regionalContacts";
 
 export type Country = "US" | "CA";
@@ -36,8 +35,6 @@ type Seed = {
 };
 
 export type Branch = Seed & {
-  /** Capabilities this branch's operating company actually offers. */
-  services: string[];
   /** Real per-branch line where navigation.ts's LOCATION_DETAILS has one
    *  (currently the 16 TNT Crane & Rigging branches); otherwise the operating
    *  company's published regional line — see REGIONAL FALLBACK below.
@@ -167,10 +164,6 @@ export function buildBranchLocator(): BranchLocatorData {
       const details = LOCATION_DETAILS[slugify(b.city)];
       return {
         ...b,
-        services: (() => {
-          const c = companyByName(b.brand);
-          return c ? confirmedServices(c.id).map((x) => x.label) : [];
-        })(),
         phone: details
           ? { display: details.phone, href: telHref(details.phone), source: "branch" }
           : { ...regionalPhone(b), source: "regional" },

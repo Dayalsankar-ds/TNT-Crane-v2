@@ -41,7 +41,6 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Search, Phone, Building2, MapPin } from "lucide-react";
 import Button from "./Button";
 import type { BranchLocatorData } from "./branchLocatorData";
-import { CONFIRM_FALLBACK } from "./services";
 
 // Lazy-loaded, ssr:false: maplibre-gl is ~200KB gzipped and touches `window`
 // at import time. The section header, search panel and detail card all render
@@ -457,30 +456,8 @@ export default function BranchLocator({ branches }: BranchLocatorData) {
                 {selected.phone.display}
               </a>
 
-              <p className="mt-5 font-body text-[11px] tracking-[0.14em] text-black/45 uppercase">
-                Available Services
-              </p>
-              {/* Empty = nothing confirmed for this company yet (services.ts),
-                  not "offers nothing" — say that instead of a blank list. */}
-              {selected.services.length === 0 && (
-                <p className="mt-2 font-body text-[13px] leading-relaxed text-black/60">
-                  {CONFIRM_FALLBACK}
-                </p>
-              )}
-              <ul className="mt-2 space-y-1.5">
-                {selected.services.map((s) => (
-                  <li
-                    key={s}
-                    className="flex items-start gap-2 font-body text-[13px] text-black/70"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-tnt-amber"
-                    />
-                    {s}
-                  </li>
-                ))}
-              </ul>
+              {/* The per-branch "Available Services" list was removed (client
+                  call 2026-12-23: don't say which branch offers what). */}
 
               {/* Single, clear CTA (2026-09-23, on request — a redesign of
                   this card's content/functionality). Replaces the old

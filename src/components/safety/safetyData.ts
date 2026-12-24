@@ -101,14 +101,16 @@ export const STANDARDS: { name: string; detail: string }[] = [
   { name: "WorkSafeBC", detail: "Workers Compensation Act and OHS Regulation in British Columbia" },
 ];
 
-export const MEMBERSHIPS: { name: string; detail: string }[] = [
-  { name: "ISNetworld", detail: "TNT Canada · Eagle West" },
-  { name: "Avetta", detail: "TNT Canada · Eagle West" },
-  { name: "ComplyWorks", detail: "TNT Canada · Eagle West" },
-  { name: "COR Certified", detail: "TNT Canada · Eagle West" },
-  { name: "Alberta Construction Safety Association", detail: "TNT Canada" },
-  { name: "WCB Alberta", detail: "TNT Canada" },
-  { name: "BC Construction Safety Alliance", detail: "Eagle West" },
+/** Names only — no company or location beside them (client call 2026-12-23).
+ *  ⚠ An updated list is coming from TNT's safety team. */
+export const MEMBERSHIPS = [
+  "ISNetworld",
+  "Avetta",
+  "ComplyWorks",
+  "COR Certified",
+  "Alberta Construction Safety Association",
+  "WCB Alberta",
+  "BC Construction Safety Alliance",
 ];
 
 export const RECOGNITION = {

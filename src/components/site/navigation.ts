@@ -186,7 +186,7 @@ export const NAV_GROUPS: NavGroup[] = [
       blurb:
         "All-terrain cranes from 75 to 900 tons, across every make in TNT's fleet. Search and filter load charts by make and tonnage.",
       href: "/load-chart/all-terrain-cranes#capacity-chart",
-      cta: "View Capacity Chart",
+      cta: "View Load Chart",
     },
   },
   // Flat top-level item, next to Load Chart (2026-09-30, on request — "add

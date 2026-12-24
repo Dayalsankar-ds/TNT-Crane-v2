@@ -29,25 +29,19 @@
  */
 
 import { buildBranchLocator } from "@/components/site/branchLocatorData";
-import { AVAILABILITY_LABEL, COMPANIES, SERVICES as CATALOG, availability } from "@/components/site/services";
+import { SERVICES as CATALOG } from "@/components/site/services";
 import { CRANE_MODELS, CRANE_TYPE_LABELS, type CraneType } from "@/components/site/craneChartData";
 
 const MAIN_PHONE = "1-800-799-2505";
 
-// Built from services.ts (plain data, importable here) since 2026-10-09, so
-// the assistant states the same six services and the same per-company
-// availability as the nav, map and /services — no hand-copied list to drift.
+// Built from services.ts, so the assistant states the same six services as
+// the nav and /services. It never says which company or branch offers what
+// (client call 2026-12-23).
 const SERVICES = [
-  ...CATALOG.map((sv) => {
-    const who = COMPANIES.map((c) => {
-      const cell = availability(c.id, sv.id);
-      return `${c.name}: ${AVAILABILITY_LABEL[cell.status]}${cell.note ? ` (${cell.note})` : ""}`;
-    }).join("; ");
-    return `- ${sv.label}: ${sv.short} Availability by company: ${who}.`;
-  }),
-  "- Specialized solutions: data centers (TNT-engineered equipment including the U-Lifter and Data Lifter; no specs published, so refer questions to sales) and machinery moving for data centers, advanced manufacturing and standard manufacturing.",
-  "- Specialized capabilities (regional, not network-wide): wind energy (RMS has a dedicated wind division), tower cranes (RMS), rail crane services and precast concrete (Eagle West), custom fabrication (JMS).",
-  `- Where a company's availability says "contact us to confirm", tell the visitor to confirm with the team; never say the service is or isn't offered.`,
+  ...CATALOG.map((sv) => `- ${sv.label}: ${sv.short}`),
+  "- Data centers: equipment moving and placement, with TNT-engineered equipment including the U-Lifter and Data Lifter. No specs are published, so refer questions to sales.",
+  "- Specialized solutions: machinery moving for data centers, advanced manufacturing and standard manufacturing; wind energy; tower cranes; rail crane services; precast concrete; custom fabrication.",
+  "- Don't say which company, branch or region offers a service. If asked, say TNT's team will match the project with the right crew, and point to a quote request.",
 ].join("\n");
 
 const SAFETY = `

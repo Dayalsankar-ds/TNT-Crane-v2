@@ -377,9 +377,11 @@ export default function SafetyPage() {
               <p className="font-body text-xs font-semibold tracking-[0.14em] text-tnt-meta uppercase">Safety memberships</p>
               <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
                 {MEMBERSHIPS.map((m) => (
-                  <li key={m.name} className="rounded-xl border border-black/10 bg-tnt-gray/60 px-4 py-2.5 transition-colors hover:border-tnt-amber">
-                    <p className="font-body text-base font-semibold leading-snug text-black">{m.name}</p>
-                    <p className="mt-1 font-body text-xs tracking-[0.06em] text-tnt-meta uppercase">{m.detail}</p>
+                  <li
+                    key={m}
+                    className="flex items-center rounded-xl border border-black/10 bg-tnt-gray/60 px-4 py-3.5 font-body text-base leading-snug font-semibold text-black transition-colors hover:border-tnt-amber"
+                  >
+                    {m}
                   </li>
                 ))}
               </ul>
